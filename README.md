@@ -4,8 +4,8 @@
 
 <!-- badges: start -->
 [![Update data](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml/badge.svg)](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml)
-[![Data loads](https://img.shields.io/github/downloads/warint/EpiBibR/data/manifest.csv?label=data%20loads&color=2a78d6)](https://warint.github.io/EpiBibR/articles/data-methods.html#usage)
-[![Data files downloaded](https://img.shields.io/github/downloads/warint/EpiBibR/data/total?label=data%20files%20downloaded&color=2a78d6)](https://warint.github.io/EpiBibR/articles/data-methods.html#usage)
+<a href="https://warint.github.io/EpiBibR/articles/data-methods.html#usage"><img src="https://img.shields.io/github/downloads/warint/EpiBibR/data/manifest.csv?label=data%20loads&color=2a78d6" alt="Data loads"></a>
+[![Data files downloaded](https://img.shields.io/github/downloads/warint/EpiBibR/data/total?label=data%20files%20downloaded&color=2a78d6)](https://github.com/warint/EpiBibR/releases/tag/data)
 <!-- badges: end -->
 
 EpiBibR is an R package to easily access bibliographic data on COVID-19 and other coronaviruses (SARS, MERS). It gives R users the citation data of more than 540,000 PubMed references (journal articles, letters, news, reviews…) published from 1949 to today, rebuilt from PubMed **every month**, and ready-made charts that answer the common questions about this literature.
