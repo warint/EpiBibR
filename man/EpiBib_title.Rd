@@ -4,20 +4,24 @@
 \alias{EpiBib_title}
 \title{EpiBib_title}
 \usage{
-EpiBib_title(title)
+EpiBib_title(title = NULL, years = NULL)
 }
 \arguments{
-\item{title}{keyword in the title}
+\item{title}{Keyword in the title.}
+
+\item{years}{Publication years to use: \code{NULL} (the default) for the
+current year, \code{"all"} for every year, or a vector such as
+\code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.}
 }
 \value{
-dataframe with only the references including the selected word in the title.
+Data frame with the references whose title contains the keyword.
 }
 \description{
-This function allows you to search references by keywords in the title.
+Searches references by keywords in the title.
 }
 \examples{
 \donttest{
 df <- EpiBib_title("pandemic")
-df <- EpiBib_title("coronaVir")
+df <- EpiBib_title("long covid", years = 2021:2023)
 }
 }

@@ -4,20 +4,25 @@
 \alias{EpiBib_references}
 \title{EpiBib_references}
 \usage{
-EpiBib_references(refresh = FALSE)
+EpiBib_references(years = NULL, refresh = FALSE)
 }
 \arguments{
+\item{years}{Publication years to use: \code{NULL} (the default) for the
+current year, \code{"all"} for every year, or a vector such as
+\code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.}
+
 \item{refresh}{If \code{TRUE}, download the data again even if a cached
 copy exists.}
 }
 \value{
-The complete bibliographic dataframe
+The bibliographic data frame.
 }
 \description{
-this function allows you to retrieve the complete medical bibliographic dataframe.
+Retrieves the bibliographic data frame for the selected years.
 }
 \examples{
 \donttest{
 EpiBib_data <- EpiBib_references()
+EpiBib_2020 <- EpiBib_references(years = 2020)
 }
 }

@@ -8,3 +8,7 @@
 ^data-release$
 ^\.RData$
 ^\.Rhistory$
+^data-build$
+^data-raw$
+^\.github$
+^data-build\.log$

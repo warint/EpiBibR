@@ -4,21 +4,24 @@
 \alias{EpiBib_author}
 \title{EpiBib_author}
 \usage{
-EpiBib_author(author)
+EpiBib_author(author = NULL, years = NULL)
 }
 \arguments{
-\item{author}{The name of the author}
+\item{author}{The name of the author.}
+
+\item{years}{Publication years to use: \code{NULL} (the default) for the
+current year, \code{"all"} for every year, or a vector such as
+\code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.}
 }
 \value{
-dataframe with only the references from the selected author
+Data frame with the references from the selected author.
 }
 \description{
-This function allows you to search references by authors.
+Searches references by author name.
 }
 \examples{
 \donttest{
 df <- EpiBib_author("Yang")
-df <- EpiBib_author("Ya")
-df <- EpiBib_author("Yang")
+df <- EpiBib_author("Colson", years = "all")
 }
 }

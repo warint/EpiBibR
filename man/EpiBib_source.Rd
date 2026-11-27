@@ -4,21 +4,24 @@
 \alias{EpiBib_source}
 \title{EpiBib_source}
 \usage{
-EpiBib_source(source)
+EpiBib_source(source = NULL, years = NULL)
 }
 \arguments{
-\item{source}{The name of the source}
+\item{source}{The name of the source.}
+
+\item{years}{Publication years to use: \code{NULL} (the default) for the
+current year, \code{"all"} for every year, or a vector such as
+\code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.}
 }
 \value{
-dataframe with only the references including the selected source
+Data frame with the references from the selected source.
 }
 \description{
-This function allows you to search references by source
-Be careful, souces' name are only avalailable in an abbreviated form.
+Searches references by journal (full title, e.g.
+  \code{"LANCET"}).
 }
 \examples{
 \donttest{
-df <- EpiBib_source("med")
-df <- EpiBib_source("bio")
+df <- EpiBib_source("lancet")
 }
 }

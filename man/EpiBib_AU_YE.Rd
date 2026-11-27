@@ -7,18 +7,18 @@
 EpiBib_AU_YE(author = NULL, year = NULL)
 }
 \arguments{
-\item{author}{The name of the author}
+\item{author}{The name of the author.}
 
-\item{year}{A year}
+\item{year}{One or more years. Defaults to the current year.}
 }
 \value{
-dataframe with only the references including the selected author and year.
+Data frame with the references from the selected author and year(s).
 }
 \description{
-This function allows you to search references by author and year.
+Searches references by author and year.
 }
 \examples{
 \donttest{
-df <- EpiBib_AU_YE(author = "yang", year = 2005)
+df <- EpiBib_AU_YE(author = "yang", year = 2020)
 }
 }

@@ -1,238 +1,143 @@
-# Function 1: Retrieving Bibliographic Data
+# Search functions. Each one works on the years selected with `years`:
+#   NULL (default) = the current year, "all" = every year, or e.g. 2020:2022.
+
+# Keeps the rows of `data` whose column `col` contains `pattern`.
+.epibib_filter <- function(data, col, pattern) {
+  if (is.null(pattern)) return(data)
+  data[grepl(pattern, data[[col]], ignore.case = TRUE), , drop = FALSE]
+}
 
 #' EpiBib_references
 #'
-#' @description this function allows you to retrieve the complete medical bibliographic dataframe.
+#' @description Retrieves the bibliographic data frame for the selected years.
 #'
+#' @param years Publication years to use: \code{NULL} (the default) for the
+#'   current year, \code{"all"} for every year, or a vector such as
+#'   \code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.
 #' @param refresh If \code{TRUE}, download the data again even if a cached
 #'   copy exists.
 #'
-#' @return The complete bibliographic dataframe
+#' @return The bibliographic data frame.
 #' @export
-#' 
+#'
 #' @examples
 #' \donttest{
 #' EpiBib_data <- EpiBib_references()
+#' EpiBib_2020 <- EpiBib_references(years = 2020)
 #' }
-
-
-
-EpiBib_references <- function(refresh = FALSE) {
-  .epibib_data(refresh = refresh)
+EpiBib_references <- function(years = NULL, refresh = FALSE) {
+  .epibib_data(years = years, refresh = refresh)
 }
-
-
-
-# Function 2: Authors
 
 #' EpiBib_author
 #'
-#' @description This function allows you to search references by authors.
+#' @description Searches references by author name.
 #'
-#' @param author The name of the author
+#' @param author The name of the author.
+#' @inheritParams EpiBib_references
 #'
-#'
-#' @return dataframe with only the references from the selected author
+#' @return Data frame with the references from the selected author.
 #' @export
 #'
 #' @examples
 #' \donttest{
 #' df <- EpiBib_author("Yang")
-#' df <- EpiBib_author("Ya")
-#' df <- EpiBib_author("Yang")
+#' df <- EpiBib_author("Colson", years = "all")
 #' }
-
-EpiBib_author <- function(author) {
-  EpiBib_data <- .epibib_data()
-  if (missing(author)) {
-    EpiBib_data
-  } else {
-    EpiBib_data[grep(author,  EpiBib_data$AU, ignore.case = TRUE), ]
-  }
+EpiBib_author <- function(author = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "AU", author)
 }
-
-
-
-
-# Function 3: Authors'country of origin
 
 #' EpiBib_country
 #'
-#' @description This function allows you to search references by authors' country of origin.
-#' Be careful. countries can be identified differently. For exemple, United Kingdom vs England.
+#' @description Searches references by the country of the first author's
+#'   affiliation, e.g. \code{"CANADA"}, \code{"USA"} or \code{"UNITED KINGDOM"}.
 #'
-#' @param country The name of the country
+#' @param country The name of the country.
+#' @inheritParams EpiBib_references
 #'
-#' @return dataframe with only the references from the selected country.
+#' @return Data frame with the references from the selected country.
 #' @export
 #'
 #' @examples
 #' \donttest{
 #' df <- EpiBib_country("Canada")
-#' df <- EpiBib_country("china")
-#' df <- EpiBib_country("England")
+#' df <- EpiBib_country("china", years = 2020:2021)
 #' }
-
-EpiBib_country <- function(country) {
-  EpiBib_data <- .epibib_data()
-  if (missing(country)) {
-    EpiBib_data
-  } else {
-    EpiBib_data[grep(country, EpiBib_data$AU_CO, ignore.case = TRUE), ]
-  }
+EpiBib_country <- function(country = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "AU_CO", country)
 }
-
-
-
-# Function 4: Title
 
 #' EpiBib_title
 #'
-#' @description This function allows you to search references by keywords in the title.
+#' @description Searches references by keywords in the title.
 #'
-#' @param title keyword in the title
+#' @param title Keyword in the title.
+#' @inheritParams EpiBib_references
 #'
-#' @return dataframe with only the references including the selected word in the title.
+#' @return Data frame with the references whose title contains the keyword.
 #' @export
 #'
 #' @examples
 #' \donttest{
 #' df <- EpiBib_title("pandemic")
-#' df <- EpiBib_title("coronaVir")
+#' df <- EpiBib_title("long covid", years = 2021:2023)
 #' }
-
-
-EpiBib_title <- function(title) {
-  EpiBib_data <- .epibib_data()
-  if (missing(title)) {
-    EpiBib_data
-  } else {
-    EpiBib_data[grep(title, EpiBib_data$TI, ignore.case = TRUE), ]
-  }
+EpiBib_title <- function(title = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "TI", title)
 }
-
-
-
-
-# Function 5: Year
 
 #' EpiBib_year
 #'
-#' @description This function allows you to search references by year.
+#' @description Retrieves all references published in the given year(s).
 #'
-#' @param year A year
+#' @param year One or more years, e.g. \code{2020} or \code{2020:2022}.
+#'   Defaults to the current year.
 #'
-#' @return dataframe with only the references including the selected year.
+#' @return Data frame with the references from the selected year(s).
 #' @export
 #'
 #' @examples
 #' \donttest{
-#' df <- EpiBib_year("2017")
+#' df <- EpiBib_year(2003)
 #' }
-
-
-EpiBib_year <- function(year) {
-  EpiBib_data <- .epibib_data()
-  if (missing(year)) {
-    EpiBib_data
-  } else {
-    EpiBib_data[grep(year, EpiBib_data$PY, ignore.case = TRUE), ]
-  }
+EpiBib_year <- function(year = NULL) {
+  .epibib_data(years = year)
 }
-
-
-
-# Function 6: source
 
 #' EpiBib_source
 #'
-#' @description This function allows you to search references by source
-#' Be careful, souces' name are only avalailable in an abbreviated form.
+#' @description Searches references by journal (full title, e.g.
+#'   \code{"LANCET"}).
 #'
+#' @param source The name of the source.
+#' @inheritParams EpiBib_references
 #'
-#' @param source The name of the source
-#'
-#' @return dataframe with only the references including the selected source
+#' @return Data frame with the references from the selected source.
 #' @export
 #'
 #' @examples
 #' \donttest{
-#' df <- EpiBib_source("med")
-#' df <- EpiBib_source("bio")
+#' df <- EpiBib_source("lancet")
 #' }
-
-
-EpiBib_source <- function(source) {
-  EpiBib_data <- .epibib_data()
-  if (missing(source)) {
-    EpiBib_data
-  } else {
-    EpiBib_data[grep(source, EpiBib_data$SO, ignore.case = TRUE), ]
-  }
+EpiBib_source <- function(source = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "SO", source)
 }
-
-
-
-
-# Function 7: Abstract
-
-#' EpiBib_abstract
-#'
-#' @description This function allows you to search references by keywords in the title.
-#'
-#' @param abstract keyword in the abstract
-#'
-#' @return dataframe with only the references including the selected word in the title.
-#' @export
-#'
-#' @examples
-#' \donttest{
-#' df <- EpiBib_abstract("coronav")
-#' df <- EpiBib_abstract("issue")
-#' }
-
-EpiBib_abstract <- function(abstract) {
-  EpiBib_data <- .epibib_data()
-  if (missing(abstract)) {
-    EpiBib_data
-  } else {
-    EpiBib_data[grep(abstract, EpiBib_data$AB, ignore.case = TRUE), ]
-  }
-}
-
-# Function 8: Author & Year
 
 #' EpiBib_AU_YE
-#' 
-#' @description This function allows you to search references by author and year.
-#' 
-#' @param author The name of the author
 #'
-#' @param year A year
+#' @description Searches references by author and year.
 #'
-#' @return dataframe with only the references including the selected author and year.
+#' @param author The name of the author.
+#' @param year One or more years. Defaults to the current year.
+#'
+#' @return Data frame with the references from the selected author and year(s).
 #' @export
 #'
 #' @examples
 #' \donttest{
-#' df <- EpiBib_AU_YE(author = "yang", year = 2005)
+#' df <- EpiBib_AU_YE(author = "yang", year = 2020)
 #' }
-
-
-
 EpiBib_AU_YE <- function(author = NULL, year = NULL) {
-  EpiBib_data <- .epibib_data()
-  if (is.null(author) & is.null(year)) {
-    EpiBib_data
-  } else if (is.null(author)) {
-    EpiBib_data[grep(year, EpiBib_data$PY, ignore.case = TRUE), ]
-  } else if (is.null(year)) {
-    EpiBib_data[grep(author, EpiBib_data$AU, ignore.case = TRUE), ]
-  } else {
-    with(EpiBib_data, EpiBib_data[grepl(author, AU, ignore.case = TRUE) & grepl(year, PY, ignore.case = TRUE), ])
-  } 
+  .epibib_filter(.epibib_data(years = year), "AU", author)
 }
-
-
-
-

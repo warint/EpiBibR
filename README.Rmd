@@ -4,179 +4,211 @@ output: github_document
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  fig.path = "man/figures/README-",
-  out.width = "100%"
-)
-```
-
 # EpiBibR
 
 <!-- badges: start -->
+[![Update data](https://github.com/CIRANO-Research-Center/EpiBibR/actions/workflows/update-data.yml/badge.svg)](https://github.com/CIRANO-Research-Center/EpiBibR/actions/workflows/update-data.yml)
 <!-- badges: end -->
 
-EpiBibR is a R wrapper to easily access bibliographic data on Covid-19 and other medical references. In this global crisis, knowledge and open data can have an impact. In this regard, our team thought it could be significant to make available more than 20 000 references (journal articles,letter,news) through R.
+EpiBibR is an R package to easily access bibliographic data on COVID-19 and other coronaviruses (SARS, MERS). It gives R users the citation data of more than 540,000 PubMed references (journal articles, letters, news, reviews…) published from 1949 to today, rebuilt from PubMed **every month**, and ready-made charts that answer the common questions about this literature.
 
-The references were collected via [PubMed](https://www.ncbi.nlm.nih.gov/pubmed/), a free resource that is developed and maintained by the National Center for Biotechnology Information (NCBI), at the U.S. National Library of Medicine (NLM), located at the National Institutes of Health (NIH). PubMed includes over 30 million citations from biomedical literature.
+The references are collected from [PubMed](https://pubmed.ncbi.nlm.nih.gov/), a free resource developed and maintained by the National Center for Biotechnology Information (NCBI) at the U.S. National Library of Medicine (NLM). We use the query of the Allen Institute for AI's [CORD-19](https://github.com/allenai/cord19) project:
 
-More specifically, to retrieve our references, we adopted the procedure use by the Allen Institute for AI for their [CORD-19](https://pages.semanticscholar.org/coronavirus-research) project. We apply the same query on PubMed ("COVID-19" OR Coronavirus OR "Corona virus" OR "2019-nCoV" OR "SARS-CoV" OR "MERS-CoV" OR “Severe Acute Respiratory Syndrome” OR “Middle East Respiratory Syndrome” ) to build our own bibliographic data. 
+```
+"COVID-19" OR Coronavirus OR "Corona virus" OR "2019-nCoV" OR "SARS-CoV" OR "MERS-CoV"
+OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"
+```
 
-To navigate through our bibliographic data, EpiBibR has numerous search arguments: author, author's country of origin, keyword in the title, keyword in the abstract, year and the name of the journal. Each of them can truly help scientists and R users to filter references and find the relevant articles. 
-
-In an effort to rally our package with the open source community,  the format of our dataframe has been designed to facilitate the use of the R package [Bibliometrix](https://bibliometrix.org/) on our data.
+EpiBibR can search by author, first author's country, keyword in the title or abstract, year and journal. The columns follow the conventions of the [bibliometrix](https://www.bibliometrix.org/) package, so the data can go straight into a bibliometric analysis.
 
 # Practical usage
 
-## Quick start
-
-First, install corridoR:
+## Installation
 
 ```{r, eval=FALSE}
-devtools::install_github("warint/EpiBibR")
+# install.packages("remotes")
+remotes::install_github("CIRANO-Research-Center/EpiBibR")
 ```
 
-Next, call EpiBibR to make sure everything is installed correctly.
-
-```{r}
+```{r, eval=FALSE}
 library(EpiBibR)
 ```
 
-## Data download and cache
+## Data by year
 
-The data (about 26,000 references, 18 MB) are hosted on the package's [GitHub Releases](https://github.com/CIRANO-Research-Center/EpiBibR/releases). They are downloaded the first time you call an EpiBibR function and cached on disk, so later sessions work offline. To download a fresh copy, use `EpiBib_references(refresh = TRUE)`; to delete the cache, use `EpiBib_clear_cache()`.
+The data are stored as one file per publication year on the package's [GitHub Releases](https://github.com/CIRANO-Research-Center/EpiBibR/releases/tag/data). A file is downloaded the first time you need it and cached on disk, so later sessions only download years that have been updated since.
+
+Every function has a `years` argument:
+
+- `years = NULL` (the default): the current year;
+- `years = 2020:2022`: specific years;
+- `years = "all"`: everything (about 540,000 references, 93 MB to download the first time and about 1 GB in memory).
+
+To see what is available:
+
+```{r, eval=FALSE}
+EpiBib_years()
+#>   year records size_mb    updated
+#>   ...
+```
+
+To download fresh copies, use `EpiBib_references(refresh = TRUE)`; to delete the cache, use `EpiBib_clear_cache()`.
+
+## Data, licence and attribution
+
+EpiBibR redistributes **PubMed citation data**: authors, titles, journals, dates, identifiers, MeSH terms, keywords and affiliations. NLM provides these data free of charge, with no licence agreement, under its [terms and conditions](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html):
+
+- **Attribution:** citation data courtesy of the U.S. National Library of Medicine. Every EpiBibR chart carries this credit in its caption.
+- **Currency:** the data are rebuilt monthly and may not reflect the most current data available from NLM. `EpiBib_years()` shows when each year was last updated.
+- **No endorsement:** EpiBibR is not endorsed by NLM.
+
+**Abstracts are not redistributed**, because NLM notes that they may be protected by publisher copyright. `EpiBib_abstract()` searches titles and abstracts live on PubMed, and `EpiBib_add_abstracts()` retrieves the abstract texts from PubMed for your own use.
+
+Records are filed by their print publication year, so a few articles already scheduled for future issues appear under next year. Book chapters (NCBI Bookshelf) are not included.
 
 ## Data Summary
 
-| Field Tag | Description                         |
-|-----------|-------------------------------------|
-| AU        | Authors                             |
-| TI        | Document Title                      |
-| AB        | Abstract                            |
-| PY        | Year                                |
-| DT        | Document Type                       |
-| MESH      | Medical Subject Headings Vocabulary |
-| TC        | Times Cited                         |
-| SO        | Publication Name (or Source)        |
-| J9        | Source Abbreviation                 |
-| JI        | ISO Source Abbreviation             |
-| DI        | Digital Object Identifier (DOI)     |
-| ISSN      | Source Code                         |
-| VOL       | Volume                              |
-| ISSUE     | Issue Number                        |
-| LT        | Language                            |
-| C1        | Author Address                      |
-| RP        | Reprint Address                     |
-| ID        | PubMed ID                           |
-| DE        | Authors' Keywords                   |
-| UT        | Unique Article Identifier           |
-| AU_CO     | Author's Country of Origin          |
-| DB        | Bibliographic Database              |
+| Field Tag | Description                                        |
+|-----------|----------------------------------------------------|
+| AU        | Authors                                            |
+| TI        | Document Title                                     |
+| PY        | Publication Year                                   |
+| DT        | Document Type                                      |
+| MESH      | Medical Subject Headings (MeSH)                    |
+| TC        | Times Cited (not available from PubMed: `NA`)      |
+| SO        | Journal (full title)                               |
+| J9        | Journal abbreviation (NLM)                         |
+| JI        | ISO journal abbreviation                           |
+| DI        | Digital Object Identifier (DOI)                    |
+| ISSN      | ISSN                                               |
+| VOL       | Volume                                             |
+| ISSUE     | Issue Number                                       |
+| LT        | Language                                           |
+| C1        | Author affiliations                                |
+| RP        | First author's affiliation                         |
+| ID        | PubMed ID                                          |
+| DE        | Authors' Keywords                                  |
+| UT        | Unique Article Identifier (PubMed ID)              |
+| AU_CO     | Country of the first author's affiliation          |
+| DB        | Bibliographic Database                             |
 
-## How-To 
-
-EpiBibR allows you to search bibligraphic references using several arguments : Author, author's country of origin, author + year, keywords in the title, keywords in the abstract, year and source name.
+## How-To
 
 ### Retrieve bibliographic data
 
-To get the entire bibliographic dataframe contaning more than 25 000 references, use the `EpiBib_reference` function
-
-```{r,eval=FALSE}
-EpiBib_data <- EpiBib_references()
+```{r, eval=FALSE}
+EpiBib_data <- EpiBib_references()               # current year
+EpiBib_2020 <- EpiBib_references(years = 2020)   # one year
+EpiBib_all  <- EpiBib_references(years = "all")  # everything
 ```
 
 ### Search by author
 
-It can be truly helpful to search references by the name of the author. For example, we will search all the articles writtin by Philippe Colson.
+For example, all the articles written by Philippe Colson:
 
-```{r,eval=FALSE}
-colson_articles <- EpiBib_author("Colson")
+```{r, eval=FALSE}
+colson_articles <- EpiBib_author("Colson", years = "all")
 ```
 
-### Search by author's country of origin.
+### Search by the first author's country
 
-```{r,eval=FALSE}
-canada_articles <- EpiBib_country("canada")
+```{r, eval=FALSE}
+canada_articles <- EpiBib_country("canada", years = 2020:2022)
 ```
 
 ### Search by author and year
 
-```{r,eval=FALSE}
-yang2019 <- EpiBib_AU_YE(author = "yang", year = 2019)
+```{r, eval=FALSE}
+yang2021 <- EpiBib_AU_YE(author = "yang", year = 2021)
 ```
 
-### Search by keywords in title
+### Search by keywords in the title
 
-```{r,eval=FALSE}
-covid_articles <- EpiBib_title("covid")
+```{r, eval=FALSE}
+long_covid <- EpiBib_title("long covid", years = 2021:2025)
 ```
 
-### Search by keywords in the abstract
+### Search by keywords in the title or abstract
 
-```{r,eval=FALSE}
-coronavirus_articles <- EpiBib_abstract("coronavirus")
+This search runs live on PubMed, which also searches the abstracts. To add the abstract texts to your results:
+
+```{r, eval=FALSE}
+hesitancy <- EpiBib_abstract("vaccine hesitancy", years = 2021)
+hesitancy <- EpiBib_add_abstracts(hesitancy)   # adds the AB column, from PubMed
 ```
+
+Searching PubMed is faster with a free [NCBI API key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317): put `NCBI_API_KEY=your_key` in your `~/.Renviron`.
 
 ### Search by year
 
-```{r,eval=FALSE}
-A2020_articles <- EpiBib_year(2020)
+```{r, eval=FALSE}
+articles_2020 <- EpiBib_year(2020)
 ```
 
-### Search by source
+### Search by journal
 
-```{r,eval=FALSE}
-bio_articles <- EpiBib_source("bio")
+```{r, eval=FALSE}
+lancet_articles <- EpiBib_source("lancet", years = 2020)
 ```
+
+# Charts
+
+Each chart answers one question and prints its statistics on the figure. It returns a ggplot object (requires the ggplot2 package) that you can restyle; `p$data` holds the table behind it. Every chart accepts any EpiBibR result, e.g. `EpiBib_plot_growth(EpiBib_title("vaccin", years = "all"))`.
+
+### How fast is coronavirus research growing?
+
+```{r, eval=FALSE}
+EpiBib_plot_growth()
+```
+
+![Coronavirus research output per year, log scale, with SARS, MERS and COVID-19 marked](man/figures/README-growth.png)
+
+### Which countries produce it?
+
+```{r, eval=FALSE}
+EpiBib_plot_countries(EpiBib_references(years = 2020:2026))
+```
+
+![Share of references by first author's country, with 95% confidence intervals](man/figures/README-countries.png)
+
+### What is it about, and how does that shift?
+
+```{r, eval=FALSE}
+EpiBib_plot_topics(EpiBib_references(years = 2020:2026))
+```
+
+![Heatmap of the top 20 MeSH terms by year, sorted by trend](man/figures/README-topics.png)
 
 # What to do after using EpiBibR
 
-## Read the Article
+## Read the articles
 
-Many are available on [Stat](https://www.statnews.com/tag/coronavirus/) or you can read articles through [PubMed](https://www.ncbi.nlm.nih.gov/pubmed)
+Every reference has its PubMed ID (`ID`), so you can open it at `https://pubmed.ncbi.nlm.nih.gov/<ID>/`.
 
-## Bibliometric Analysis
+## Bibliometric analysis
 
-Bibliometrix package allows an easy bibliometric analysis on R. Our EpiBib data have been designed to make it easier to use.  A shinyapp is also available `biblioshiny()`
+The [bibliometrix](https://www.bibliometrix.org/) package (and its Shiny app, `biblioshiny()`) works directly on EpiBibR data:
 
-Here are some examples: 
-
-```{r,echo=FALSE,message=FALSE}
+```{r, eval=FALSE}
 library(bibliometrix)
-```
 
-```{r}
-# Bibliographic plot summary
-EpiBib_data <- EpiBib_references()
-M <- EpiBib_data
-
-```
-
-```{r,echo=FALSE}
+M <- EpiBib_references(years = 2020)
 results <- biblioAnalysis(M)
-```
-
-```{r,warning=FALSE}
+summary(results, k = 10)
 plot(x = results, k = 10, pause = FALSE)
-```
 
-```{r}
-library(reshape2)
-library(ggplot2)
+# Growth of the most frequent authors' keywords
 kword <- KeywordGrowth(M, Tag = "DE", sep = ";", top = 15, cdf = TRUE)
-DF = melt(kword, id='Year')
-#timeline keywords ggplot
-ggplot(DF,aes(x=Year,y=value, group=variable, shape=variable, colour=variable))+
-  geom_point()+geom_line()+ 
-  scale_shape_manual(values = 1:15)+
-  labs(color="Author Keywords")+
-  scale_x_continuous(breaks = seq(min(DF$Year), max(DF$Year), by = 5))+
-  scale_y_continuous(breaks = seq(0, max(DF$value), by=10))+
-  guides(color=guide_legend(title = "Author Keywords"), shape=FALSE)+
-  labs(y="Count", variable="Author Keywords", title = "Author's Keywords Usage Evolution Over Time")+
-  theme(text = element_text(size = 10))+
-  facet_grid(variable ~ .)
 ```
 
+## Citation
+
+```{r, eval=FALSE}
+citation("EpiBibR")
+```
+
+Please cite the package, and credit the U.S. National Library of Medicine as the source of the data. For an analysis of this literature, see Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies. *JMIR Medical Informatics*, 9(11), e31510. <https://doi.org/10.2196/31510>
+
+## Keeping the data up to date
+
+A [GitHub Action](.github/workflows/update-data.yml) rebuilds the data from PubMed on the 1st of every month with [`data-raw/build_data.R`](data-raw/build_data.R) and replaces the files on the `data` release. You can also run it by hand from the repository's Actions tab ("Update data", tick "Rebuild every year" for a full rebuild).

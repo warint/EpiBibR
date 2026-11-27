@@ -4,19 +4,20 @@
 \alias{EpiBib_year}
 \title{EpiBib_year}
 \usage{
-EpiBib_year(year)
+EpiBib_year(year = NULL)
 }
 \arguments{
-\item{year}{A year}
+\item{year}{One or more years, e.g. \code{2020} or \code{2020:2022}.
+Defaults to the current year.}
 }
 \value{
-dataframe with only the references including the selected year.
+Data frame with the references from the selected year(s).
 }
 \description{
-This function allows you to search references by year.
+Retrieves all references published in the given year(s).
 }
 \examples{
 \donttest{
-df <- EpiBib_year("2017")
+df <- EpiBib_year(2003)
 }
 }

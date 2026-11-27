@@ -7,7 +7,7 @@
 EpiBib_clear_cache()
 }
 \value{
-Invisibly, the path of the deleted cache file.
+Invisibly, the path of the deleted cache folder.
 }
 \description{
 Deletes the EpiBibR data cached on disk and in memory. The

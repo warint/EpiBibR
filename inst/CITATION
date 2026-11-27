@@ -1,0 +1,45 @@
+bibentry(
+  bibtype = "Manual",
+  title = "{EpiBibR}: Bibliographic Data on Coronavirus Research from {PubMed}",
+  author = person("Thierry", "Warin"),
+  year = format(Sys.Date(), "%Y"),
+  note = paste("R package version", utils::packageVersion("EpiBibR")),
+  url = "https://github.com/CIRANO-Research-Center/EpiBibR",
+  textVersion = paste0(
+    "Warin, T. (", format(Sys.Date(), "%Y"), "). EpiBibR: Bibliographic Data on ",
+    "Coronavirus Research from PubMed. R package version ",
+    utils::packageVersion("EpiBibR"),
+    ". https://github.com/CIRANO-Research-Center/EpiBibR"
+  )
+)
+
+bibentry(
+  bibtype = "Article",
+  title = "Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies",
+  author = person("Thierry", "Warin"),
+  journal = "JMIR Medical Informatics",
+  year = "2021",
+  volume = "9",
+  number = "11",
+  pages = "e31510",
+  doi = "10.2196/31510",
+  textVersion = paste(
+    "Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based Analysis",
+    "for Public Health Policies. JMIR Medical Informatics, 9(11), e31510.",
+    "https://doi.org/10.2196/31510"
+  )
+)
+
+bibentry(
+  bibtype = "Misc",
+  title = "{PubMed}",
+  author = person("National Center for Biotechnology Information"),
+  organization = "U.S. National Library of Medicine",
+  url = "https://pubmed.ncbi.nlm.nih.gov/",
+  note = "Citation data courtesy of the U.S. National Library of Medicine",
+  textVersion = paste(
+    "PubMed. National Center for Biotechnology Information, U.S. National Library",
+    "of Medicine. https://pubmed.ncbi.nlm.nih.gov/ (citation data courtesy of the",
+    "U.S. National Library of Medicine)."
+  )
+)

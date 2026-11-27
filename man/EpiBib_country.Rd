@@ -4,22 +4,25 @@
 \alias{EpiBib_country}
 \title{EpiBib_country}
 \usage{
-EpiBib_country(country)
+EpiBib_country(country = NULL, years = NULL)
 }
 \arguments{
-\item{country}{The name of the country}
+\item{country}{The name of the country.}
+
+\item{years}{Publication years to use: \code{NULL} (the default) for the
+current year, \code{"all"} for every year, or a vector such as
+\code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.}
 }
 \value{
-dataframe with only the references from the selected country.
+Data frame with the references from the selected country.
 }
 \description{
-This function allows you to search references by authors' country of origin.
-Be careful. countries can be identified differently. For exemple, United Kingdom vs England.
+Searches references by the country of the first author's
+  affiliation, e.g. \code{"CANADA"}, \code{"USA"} or \code{"UNITED KINGDOM"}.
 }
 \examples{
 \donttest{
 df <- EpiBib_country("Canada")
-df <- EpiBib_country("china")
-df <- EpiBib_country("England")
+df <- EpiBib_country("china", years = 2020:2021)
 }
 }
