@@ -13,3 +13,11 @@
 ^\.figure6\.png$
 ^cran-comments\.md$
 ^CRAN-RELEASE$
+^data-release$
+^\.RData$
+^\.Rhistory$
+^data-build$
+^data-raw$
+^\.github$
+^data-build\.log$
+^CITATION\.cff$

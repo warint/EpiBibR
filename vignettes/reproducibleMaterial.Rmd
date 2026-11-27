@@ -15,6 +15,8 @@ knitr::opts_chunk$set(
 )
 ```
 
+This material reproduces the analysis of Warin (2020), *Journal of Medical Internet Research*, 22(8), e19615, which used the 2020 version of the data. Since EpiBibR 0.4.0, `epibibr_data(year = "2020")` returns the current PubMed data for 2020, so the counts below differ from the article's figures.
+
 ## Bibliometric Analysis
 
 The *Bibliometrix* package allows a thorough bibliometric analysis using R. Our EpiBib data have been designed to integrate easily with the *Bibliometrix* package. A shinyapp is also available `biblioshiny()`.

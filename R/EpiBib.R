@@ -1,160 +1,143 @@
-url <- paste0("https://warin.ca/datalake/epiBib/EpiBib.Rdata")
-path <- file.path(tempdir(), "temp.Rdata")
-if (httr::http_error(url)) { # network is down = message (not an error anymore)
-  message("No Internet connection or the server is in maintenance mode.")
-  return(NULL)
-} else { # network is up = proceed to download via curl
-  message("EpiBibR: downloading remote dataset.")
-  with(options(timeout = max(300, getOption("timeout"))),curl::curl_download(url, path))
-} # /if - network up or down
-curl::curl_download(url, path)
-#reading the data
-rData <- file.path(paste0(tempdir(), "/temp.Rdata"))
-load(rData)  
-EpiBib_data <-EpiBib_data
+# Search functions. Each one works on the years selected with `years`:
+#   NULL (default) = the current year, "all" = every year, or e.g. 2020:2022.
 
-
-
-# Function 1: Retrieving Bibliographic Data
-
-#' epibibr_data
-#'
-#' @description This function allows you to find and display medical bibliographic data according to the selected parameters.
-#' If no arguments are filled, all data will be displayed.
-#' 
-#'
-#' @param author The name of an author
-#' @param year Years for which you want the data.
-#' @param country Author's country of origin 
-#' @param title Keyword in the title
-#' @param source Name of the source
-#' @param abstract Keyword in the abstract
-#'
-#'
-#' @return Data for the author, country, year, title, source and abstract requested
-#' @export
-#' @import curl
-#' 
-#' @examples
-#' \dontrun{
-#' EpiBib_data <- epibibr_data()
-#' }
-
-
-epibibr_data <- function(author = "", year = "", country = "", title = "", source = "", abstract = "") {
- 
-
-  
-  EpiBib_data[, 1:ncol(EpiBib_data)][is.na(EpiBib_data[, 1:ncol(EpiBib_data)])] <- "MISSING999"
-  
-  EpiBib_grep <- with(EpiBib_data, EpiBib_data[grepl(author, AU, ignore.case = TRUE) &
-                                                 grepl(year, PY, ignore.case = TRUE) &
-                                                 grepl(country, AU_CO, ignore.case = TRUE) &
-                                                 grepl(source, SO, ignore.case = TRUE) & 
-                                                 grepl(abstract, AB, ignore.case = TRUE), ])
-  
-  EpiBib_grep[ EpiBib_grep == "MISSING999" ] <- NA 
-  
-  return(EpiBib_grep)
-  
+# Keeps the rows of `data` whose column `col` contains `pattern`.
+.epibib_filter <- function(data, col, pattern) {
+  if (is.null(pattern)) return(data)
+  data[grepl(pattern, data[[col]], ignore.case = TRUE), , drop = FALSE]
 }
 
-#' epibibr_visual
+#' EpiBib_references
 #'
-#' @description This function allows you to create visuals from the preset options :
-#'  line chart on number of articles, bar chart on most productive authors or bar chart on most productive countries. 
+#' @description Retrieves the bibliographic data frame for the selected years.
 #'
-#' @param chart Type of charts
-#' @param title Chart title, if TRUE will appear
+#' @param years Publication years to use: \code{NULL} (the default) for the
+#'   current year, \code{"all"} for every year, or a vector such as
+#'   \code{2020:2022}. See \code{\link{EpiBib_years}} for what is available.
+#' @param refresh If \code{TRUE}, download the data again even if a cached
+#'   copy exists.
 #'
-#' @return Graph chosen
-#' 
+#' @return The bibliographic data frame.
 #' @export
-#' 
-#' @import ggplot2
-#' @import ggsci
 #'
-#' 
-#' 
 #' @examples
-#' \dontrun{
-#' epibibr_visual(chart = "line_1", title = TRUE)
+#' \donttest{
+#' EpiBib_data <- EpiBib_references()
+#' EpiBib_2020 <- EpiBib_references(years = 2020)
 #' }
+EpiBib_references <- function(years = NULL, refresh = FALSE) {
+  .epibib_data(years = years, refresh = refresh)
+}
 
-epibibr_visual <- function(chart = "line_1", title = TRUE){
-  PY <- n <- AU <- desc <- AU_CO <- NULL
-  
-  url <- paste0("https://warin.ca/datalake/epiBib/EpiBib.Rdata")
-  path <- file.path(tempdir(), "temp.Rdata")
-  curl::curl_download(url, path)
-  #reading the data
-  rData <- file.path(paste0(tempdir(), "/temp.Rdata"))
-  load(rData) 
-  
-  if(chart == "line_1"){
-    EpiBib_PY <- dplyr::count(EpiBib_data, PY)
-    EpiBib_PY <- stats::na.omit(EpiBib_PY)
-    EpiBib_PY$PY <- as.numeric(EpiBib_PY$PY)
-    if(title == TRUE){
-      ggplot2::ggplot(data = EpiBib_PY) +
-        ggplot2::geom_line(aes(x = PY, y=n), size = 0.8, color = "olivedrab") + 
-        ggplot2::geom_point(aes(x = PY, y=n), size = 1.5, color = "olivedrab") + 
-        ggplot2::ggtitle("Count of Articles") +
-        ggplot2::xlab("") + ggplot2::ylab("Articles") + 
-        ggplot2::theme_minimal() + 
-        ggplot2::theme(legend.position = "none")
-    } else {
-      ggplot2::ggplot(data = EpiBib_PY) +
-        ggplot2::geom_line(aes(x = PY, y=n), size = 0.8, color = "olivedrab") + 
-        ggplot2::geom_point(aes(x = PY, y=n), size = 1.5, color = "olivedrab") + 
-        ggplot2::ggtitle("") +
-        ggplot2::xlab("") + ggplot2::ylab("Articles") + 
-        ggplot2::theme_minimal() + 
-        ggplot2::theme(legend.position = "none")
-    }
-  } else if(chart == "bar_1"){
-    EpiBib_AU <- dplyr::count(EpiBib_data, AU)
-    EpiBib_AU <- dplyr::arrange(EpiBib_AU, desc(n))
-    EpiBib_AU$AU <- factor(EpiBib_AU$AU, levels = unique(EpiBib_AU$AU)[order(EpiBib_AU$n)])
-    if(title == TRUE){
-      ggplot2::ggplot(data = EpiBib_AU[2:10,], ggplot2::aes(x = n, y = AU, n, fill = AU)) +
-        ggplot2::geom_col() + 
-        ggplot2::xlab("Articles") + ggplot2::ylab("Authors") + 
-        ggplot2::ggtitle("Most Productive Authors") +
-        ggsci::scale_fill_uchicago() +
-        ggplot2::theme_minimal() + 
-        ggplot2::theme(legend.position = "none")
-    } else {
-      ggplot2::ggplot(data = EpiBib_AU[2:10,], ggplot2::aes(x = n, y = AU, n, fill = AU)) +
-        ggplot2::geom_col() + 
-        ggplot2::xlab("Articles") + ggplot2::ylab("Authors") + 
-        ggplot2::ggtitle("") +
-        scale_fill_uchicago() +
-        ggplot2::theme_minimal() + 
-        ggplot2::theme(legend.position = "none")
-    }
-  } else if(chart == "bar_2"){
-    EpiBib_AUCO <- dplyr::count(EpiBib_data, AU_CO)
-    EpiBib_AUCO <- dplyr::arrange(EpiBib_AUCO, desc(n))
-    EpiBib_AUCO$AU_CO <- factor(EpiBib_AUCO$AU_CO, levels = unique(EpiBib_AUCO$AU_CO)[order(EpiBib_AUCO$n)])
-    if(title == TRUE){
-      ggplot2::ggplot(data = EpiBib_AUCO[1:9,], ggplot2::aes(x = n, y = AU_CO, fill = AU_CO)) +
-        ggplot2::geom_col() + 
-        ggplot2::xlab("Articles") + ggplot2::ylab("Countries") + 
-        ggplot2::ggtitle("Most productive countries") +
-        ggsci::scale_fill_uchicago() +
-        ggplot2::theme_minimal() + 
-        ggplot2::theme(legend.position = "none")
-    } else {
-      ggplot2::ggplot(data = EpiBib_AUCO[1:9,], ggplot2::aes(x = n, y = AU_CO, fill = AU_CO)) +
-        ggplot2::geom_col() + 
-        ggplot2::xlab("Articles") + ggplot2::ylab("Countries") + 
-        ggplot2::ggtitle("") +
-        ggsci::scale_fill_uchicago() +
-        ggplot2::theme_minimal() + 
-        ggplot2::theme(legend.position = "none")
-    }
-  } else {
-    stop("invalid arguments")
-  }
+#' EpiBib_author
+#'
+#' @description Searches references by author name.
+#'
+#' @param author The name of the author.
+#' @inheritParams EpiBib_references
+#'
+#' @return Data frame with the references from the selected author.
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' df <- EpiBib_author("Yang")
+#' df <- EpiBib_author("Colson", years = "all")
+#' }
+EpiBib_author <- function(author = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "AU", author)
+}
+
+#' EpiBib_country
+#'
+#' @description Searches references by the country of the first author's
+#'   affiliation, e.g. \code{"CANADA"}, \code{"USA"} or \code{"UNITED KINGDOM"}.
+#'
+#' @param country The name of the country.
+#' @inheritParams EpiBib_references
+#'
+#' @return Data frame with the references from the selected country.
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' df <- EpiBib_country("Canada")
+#' df <- EpiBib_country("china", years = 2020:2021)
+#' }
+EpiBib_country <- function(country = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "AU_CO", country)
+}
+
+#' EpiBib_title
+#'
+#' @description Searches references by keywords in the title.
+#'
+#' @param title Keyword in the title.
+#' @inheritParams EpiBib_references
+#'
+#' @return Data frame with the references whose title contains the keyword.
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' df <- EpiBib_title("pandemic")
+#' df <- EpiBib_title("long covid", years = 2021:2023)
+#' }
+EpiBib_title <- function(title = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "TI", title)
+}
+
+#' EpiBib_year
+#'
+#' @description Retrieves all references published in the given year(s).
+#'
+#' @param year One or more years, e.g. \code{2020} or \code{2020:2022}.
+#'   Defaults to the current year.
+#'
+#' @return Data frame with the references from the selected year(s).
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' df <- EpiBib_year(2003)
+#' }
+EpiBib_year <- function(year = NULL) {
+  .epibib_data(years = year)
+}
+
+#' EpiBib_source
+#'
+#' @description Searches references by journal (full title, e.g.
+#'   \code{"LANCET"}).
+#'
+#' @param source The name of the source.
+#' @inheritParams EpiBib_references
+#'
+#' @return Data frame with the references from the selected source.
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' df <- EpiBib_source("lancet")
+#' }
+EpiBib_source <- function(source = NULL, years = NULL) {
+  .epibib_filter(.epibib_data(years), "SO", source)
+}
+
+#' EpiBib_AU_YE
+#'
+#' @description Searches references by author and year.
+#'
+#' @param author The name of the author.
+#' @param year One or more years. Defaults to the current year.
+#'
+#' @return Data frame with the references from the selected author and year(s).
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' df <- EpiBib_AU_YE(author = "yang", year = 2020)
+#' }
+EpiBib_AU_YE <- function(author = NULL, year = NULL) {
+  .epibib_filter(.epibib_data(years = year), "AU", author)
 }

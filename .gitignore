@@ -1,2 +1,5 @@
 inst/doc
 .Rproj.user
+data-release
+data-build
+data-build.log

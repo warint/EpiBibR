@@ -1,17 +1,29 @@
 Package: EpiBibR
 Type: Package
-Title: Wrapper for Medical Bibliographic Data
-Version: 0.1.0
+Title: Bibliographic Data on Coronavirus Research from PubMed
+Version: 0.4.0
 Authors@R: 
     person("Thierry", "Warin", email = "thierry.warin@hec.ca", role =c("aut", "cre"), comment = c(ORCID = "0000-0002-5921-3428") )
-Description: Retrieve bibliographic medical data, primarily on COVID-19, and search references according to certain criteria.. Please cite: Warin T. (2020) "Global Research on Coronaviruses: An R Package", <doi:10.2196/19615>.
+Description: Retrieves, searches and charts PubMed citation data on COVID-19
+    and other coronaviruses (SARS, MERS), from 1949 to the present. The data
+    are rebuilt from PubMed every month, split by publication year, and
+    downloaded on first use; columns follow the 'bibliometrix' conventions.
+    Citation data courtesy of the U.S. National Library of Medicine. Abstracts
+    are not redistributed: they are searched and retrieved live from PubMed.
+URL: https://github.com/warint/EpiBibR, https://warint.github.io/EpiBibR/
+BugReports: https://github.com/warint/EpiBibR/issues
 License: MIT + file LICENSE
-Imports: curl, ggplot2, ggsci, dplyr, stats, httr
-URL: https://warint.github.io/EpiBibR/
+Depends: R (>= 4.0.0)
+Imports:
+    curl,
+    stats,
+    tools,
+    utils,
+    xml2
 Encoding: UTF-8
-RoxygenNote: 7.1.1
-Suggests: 
+Suggests:
+    ggplot2 (>= 3.5.0),
     knitr,
     rmarkdown
 VignetteBuilder: knitr
-BugReports: https://github.com/warint/EpiBibR/issues
+Config/roxygen2/version: 8.0.0
