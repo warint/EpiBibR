@@ -2,7 +2,7 @@
 % Please edit documentation in R/EpiBib.R
 \name{EpiBib_source}
 \alias{EpiBib_source}
-\title{EpiBib_source}
+\title{Search references by journal}
 \usage{
 EpiBib_source(source = NULL, years = NULL)
 }

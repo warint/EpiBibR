@@ -1,4 +1,4 @@
-# EpiBib_plot_countries
+# Research output by first author's country
 
 Which countries produce coronavirus research? Ranks countries by the
 number of references whose first author is based there, with each

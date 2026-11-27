@@ -2,7 +2,7 @@
 % Please edit documentation in R/compat.R
 \name{epibibr_visual}
 \alias{epibibr_visual}
-\title{epibibr_visual}
+\title{Preset charts (EpiBibR 0.1.0)}
 \usage{
 epibibr_visual(chart = "line_1", title = TRUE)
 }

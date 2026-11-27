@@ -2,7 +2,7 @@
 % Please edit documentation in R/plots.R
 \name{EpiBib_plot_countries}
 \alias{EpiBib_plot_countries}
-\title{EpiBib_plot_countries}
+\title{Research output by first author's country}
 \usage{
 EpiBib_plot_countries(data = EpiBib_references(years = "all"), top = 15)
 }

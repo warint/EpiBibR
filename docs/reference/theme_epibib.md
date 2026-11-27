@@ -1,4 +1,4 @@
-# theme_epibib
+# The EpiBibR chart theme
 
 The ggplot2 theme used by the EpiBibR charts: light surface, hairline
 grid, recessive axes.

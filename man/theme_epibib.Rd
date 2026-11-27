@@ -2,7 +2,7 @@
 % Please edit documentation in R/plots.R
 \name{theme_epibib}
 \alias{theme_epibib}
-\title{theme_epibib}
+\title{The EpiBibR chart theme}
 \usage{
 theme_epibib(base_size = 11)
 }

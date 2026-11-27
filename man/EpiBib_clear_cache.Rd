@@ -2,7 +2,7 @@
 % Please edit documentation in R/data.R
 \name{EpiBib_clear_cache}
 \alias{EpiBib_clear_cache}
-\title{EpiBib_clear_cache}
+\title{Delete the cached data}
 \usage{
 EpiBib_clear_cache()
 }

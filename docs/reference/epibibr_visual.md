@@ -1,4 +1,4 @@
-# epibibr_visual
+# Preset charts (EpiBibR 0.1.0)
 
 Preset charts from EpiBibR 0.1.0, on all years: references per year
 (`"line_1"`, now

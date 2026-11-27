@@ -1,16 +1,13 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>https://warint.github.io/EpiBibR/404 2.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/404.html</loc></url>
-<url><loc>https://warint.github.io/EpiBibR/LICENSE 2.html</loc></url>
-<url><loc>https://warint.github.io/EpiBibR/LICENSE-text 2.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/LICENSE-text.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/LICENSE.html</loc></url>
+<url><loc>https://warint.github.io/EpiBibR/articles/at-a-glance.html</loc></url>
+<url><loc>https://warint.github.io/EpiBibR/articles/data-methods.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/articles/index.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/articles/vignette.html</loc></url>
-<url><loc>https://warint.github.io/EpiBibR/authors 2.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/authors.html</loc></url>
-<url><loc>https://warint.github.io/EpiBibR/index 2.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/index.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_AU_YE.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_abstract.html</loc></url>
@@ -19,11 +16,14 @@
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_clear_cache.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_country.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_plot_countries.html</loc></url>
+<url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_plot_country_trends.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_plot_growth.html</loc></url>
+<url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_plot_journals.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_plot_topics.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_references.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_source.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_title.html</loc></url>
+<url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_to_bibliometrix.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_year.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/EpiBib_years.html</loc></url>
 <url><loc>https://warint.github.io/EpiBibR/reference/epibibr_data.html</loc></url>

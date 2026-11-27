@@ -1,4 +1,4 @@
-# EpiBib_abstract
+# Search titles and abstracts live on PubMed
 
 Searches references by keywords in the title or abstract. The search
 runs live on PubMed (field `[tiab]`), because abstracts are not
@@ -36,6 +36,5 @@ Data frame with the matching references.
 ``` r
 # \donttest{
 df <- EpiBib_abstract("vaccine hesitancy", years = 2021)
-#> EpiBibR: downloading 123193 references from 2021 (20.4 MB)
 # }
 ```

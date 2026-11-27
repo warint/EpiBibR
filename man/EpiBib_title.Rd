@@ -2,7 +2,7 @@
 % Please edit documentation in R/EpiBib.R
 \name{EpiBib_title}
 \alias{EpiBib_title}
-\title{EpiBib_title}
+\title{Search references by keywords in the title}
 \usage{
 EpiBib_title(title = NULL, years = NULL)
 }

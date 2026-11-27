@@ -1,0 +1,183 @@
+---
+title: "Coronavirus research at a glance"
+description: "Seventy years of coronavirus research in PubMed: growth, the 2020 shock, who publishes, where, and on what."
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, warning = FALSE,
+                      fig.width = 9, fig.height = 5.4, dpi = 110, out.width = "100%")
+library(EpiBibR)
+library(ggplot2)
+fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
+pct <- function(x, d = 1) sprintf(paste0("%.", d, "f%%"), 100 * x)
+all <- EpiBib_references(years = "all")
+this_year <- as.integer(format(Sys.Date(), "%Y"))
+last_full <- this_year - 1
+covid <- all[all$PY >= 2020 & all$PY <= this_year, ]
+n_year <- table(all$PY)
+ny <- function(y) as.integer(n_year[as.character(y)])
+```
+
+This article describes the coronavirus literature in PubMed with the charts of EpiBibR and a few lines of R. It is rebuilt with the data: the figures below use the data of **`r max(EpiBib_years()$updated)`**, **`r fmt(nrow(all))` references** from `r min(all$PY)` to today. Each chart shows its code; copy it to run the same analysis on a subset (a topic, a country, a journal).
+
+## Three outbreaks, one explosion
+
+```{r growth, fig.alt = "Line chart of coronavirus references per year on a log scale, with SARS, MERS and COVID-19 marked"}
+EpiBib_plot_growth()
+```
+
+Coronavirus research was a small field for half a century: **`r fmt(mean(n_year[as.character(1980:2002)]))` references a year** on average from 1980 to 2002. The **SARS** outbreak multiplied it by `r fmt(ny(2003) / mean(n_year[as.character(2000:2002)]))` in 2003, then it declined slowly; **MERS** (2012) caused a smaller rise. **COVID-19** is of another order: `r fmt(ny(2020))` references in 2020, `r fmt(ny(2020) / ny(2019))` times 2019, and a peak of `r fmt(max(n_year[as.character(2020:last_full)]))` in `r names(which.max(n_year[as.character(2020:last_full)]))`. Since then, output has fallen every year, but `r last_full` (`r fmt(ny(last_full))` references) is still `r fmt(ny(last_full) / ny(2019))` times the pre-pandemic level.
+
+## The 2020 shock changed what was published
+
+In 2020, journals filled with short, fast formats. Letters, comments and editorials went from a few percent of the references to a quarter of them, then returned to their usual level as research articles caught up.
+
+```{r doctypes, fig.alt = "Line chart of the share of letters, comments and editorials, reviews and case reports per year since 2005"}
+types <- c("Letters, comments and editorials" = "LETTER|COMMENT|EDITORIAL",
+           "Reviews" = "REVIEW",
+           "Case reports" = "CASE REPORTS")
+d <- all[all$PY >= 2005 & all$PY <= this_year, ]
+shares <- do.call(rbind, lapply(names(types), function(t) {
+  s <- tapply(grepl(types[[t]], d$DT), d$PY, mean)
+  data.frame(type = t, year = as.integer(names(s)), share = as.numeric(s))
+}))
+shares$type <- factor(shares$type, levels = names(types))
+
+ggplot(shares, aes(year, share, colour = type)) +
+  geom_vline(xintercept = c(2003, 2012, 2020), colour = "#c3c2b7", linetype = "dashed", linewidth = 0.4) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1.4) +
+  scale_colour_manual(values = c("#2a78d6", "#eb6834", "#1baf7a"), name = NULL) +
+  scale_y_continuous(labels = function(x) paste0(100 * x, "%")) +
+  labs(title = "Document types in coronavirus research",
+       subtitle = "Share of each year's references (a reference can have several types)",
+       x = NULL, y = NULL,
+       caption = paste0(this_year, ": year to date. Source: PubMed, courtesy of the U.S. National Library of Medicine.")) +
+  theme_epibib()
+```
+
+```{r doctypes-stats, include = FALSE}
+lce <- shares[shares$type == names(types)[1], ]
+rev_ <- shares[shares$type == "Reviews", ]
+```
+
+Letters, comments and editorials were **`r pct(lce$share[lce$year == 2019])`** of the references in 2019, **`r pct(lce$share[lce$year == 2020])`** in 2020 and **`r pct(lce$share[lce$year == last_full])`** in `r last_full`. The same pattern, on a smaller scale, followed MERS: they reached `r pct(max(lce$share[lce$year %in% 2013:2016]))` in `r lce$year[lce$year %in% 2013:2016][which.max(lce$share[lce$year %in% 2013:2016])]`. Reviews, by contrast, did not change with the pandemic: they stayed between `r pct(min(rev_$share[rev_$year >= 2010 & rev_$year <= last_full]), 0)` and `r pct(max(rev_$share[rev_$year >= 2010 & rev_$year <= last_full]), 0)` of the references every year since 2010.
+
+## Larger teams
+
+```{r teams, fig.alt = "Line chart of the mean number of authors per reference per year since 1975"}
+au <- lengths(strsplit(ifelse(is.na(all$AU), "", all$AU), ";", fixed = TRUE))
+team <- data.frame(year = as.integer(names(tapply(au, all$PY, mean))),
+                   mean = as.numeric(tapply(au, all$PY, mean)),
+                   share10 = as.numeric(tapply(au >= 10, all$PY, mean)))
+team <- team[team$year >= 1975 & team$year <= this_year, ]
+
+ggplot(team, aes(year, mean)) +
+  geom_line(colour = "#2a78d6", linewidth = 0.7) +
+  geom_point(colour = "#2a78d6", size = 1.4) +
+  labs(title = "Authors per reference",
+       subtitle = sprintf("Mean number of authors  ·  %d: %.1f  ·  %d: %.1f  ·  references with 10 or more authors in %d: %s",
+                          1990, team$mean[team$year == 1990], last_full, team$mean[team$year == last_full],
+                          last_full, pct(team$share10[team$year == last_full])),
+       x = NULL, y = NULL,
+       caption = "Source: PubMed, courtesy of the U.S. National Library of Medicine.") +
+  theme_epibib()
+```
+
+Coronavirus research is done by ever larger teams: `r sprintf('%.1f', team$mean[team$year == 1990])` authors per reference on average in 1990, `r sprintf('%.1f', team$mean[team$year == 2019])` in 2019 and `r sprintf('%.1f', team$mean[team$year == last_full])` in `r last_full`. The only break is 2020 (`r sprintf('%.1f', team$mean[team$year == 2020])`), when the short formats, often signed by one or two authors, pulled the mean down.
+
+## Who publishes
+
+```{r countries, fig.alt = "Bar chart of the share of references by first author country since 2020, with 95% confidence intervals"}
+EpiBib_plot_countries(covid)
+```
+
+Since 2020, the first authors of coronavirus research are spread over `r length(unique(na.omit(covid$AU_CO)))` countries. The **USA** leads with `r pct(mean(covid$AU_CO == "USA", na.rm = TRUE))` of the references with a known country, ahead of **China** (`r pct(mean(covid$AU_CO == "CHINA", na.rm = TRUE))`).
+
+```{r country-trends, fig.alt = "Line chart of the yearly share of references for the five leading countries since 2003"}
+EpiBib_plot_country_trends()
+```
+
+```{r china-stats, include = FALSE}
+sh <- function(cn, y) prop.table(table(all$AU_CO[all$PY == y]))[[cn]]
+```
+
+The long view tells a different story. China's share was at its highest in 2003, the year of SARS (`r pct(sh("CHINA", 2003))`, against `r pct(sh("USA", 2003))` for the USA), and China led again from 2017 to 2019 (`r pct(sh("CHINA", 2019))` in 2019, against `r pct(sh("USA", 2019))`). In 2020, the rest of the world entered the field: China's share fell to `r pct(sh("CHINA", 2021))` in 2021, and has been rising since (`r pct(sh("CHINA", last_full))` in `r last_full`).
+
+## Where it is published
+
+```{r journals, fig.alt = "Bar chart of the 15 journals with the most coronavirus references since 2020"}
+EpiBib_plot_journals(covid)
+```
+
+```{r journals-stats, include = FALSE}
+pre <- all[all$PY >= 2010 & all$PY <= 2019, ]
+top_share <- function(x, k = 15) sum(utils::head(sort(table(x), decreasing = TRUE), k)) / sum(!is.na(x))
+```
+
+COVID-19 research is spread over many journals, led by large open-access titles (*PLOS ONE*, *IJERPH*, *Scientific Reports*, *Cureus*) rather than by the specialised virology journals. It is much less concentrated than before the pandemic: the top 15 journals published `r pct(top_share(pre$SO))` of the references from 2010 to 2019, and `r pct(top_share(covid$SO))` since 2020.
+
+## What it is about
+
+```{r topics, fig.height = 7, fig.alt = "Heatmap of the 20 most frequent MeSH terms by year, sorted by trend"}
+p <- EpiBib_plot_topics()
+p
+```
+
+```{r topics-stats, include = FALSE}
+sl <- unique(p$data[, c("term", "slope")])
+sl <- sl[order(-sl$slope), ]
+up <- utils::head(sl, 3); down <- utils::tail(sl, 3)
+lst <- function(x) paste0(tolower(x$term), " (", sprintf("%+.1f", x$slope), " pp/yr)", collapse = ", ")
+```
+
+MeSH terms, assigned by NLM indexers, show how attention moved during the pandemic. The terms that gained the most ground since 2020 are `r lst(up)`; those that lost the most are `r lst(down[nrow(down):1, ])`. Recent references have fewer MeSH terms, as indexing takes some months.
+
+## Themes in titles and abstracts
+
+The MeSH terms come late and in a controlled vocabulary. Titles and abstracts show new themes earlier. `EpiBib_abstract()` searches them live on PubMed and keeps the references that are in EpiBibR; here, three themes, as a share of each year's references:
+
+```{r abstracts, fig.alt = "Line chart of the share of references mentioning Long COVID, artificial intelligence and mental health per year"}
+themes <- c("Long COVID" = '"long covid" OR "post-covid" OR "post-acute sequelae"',
+            "Artificial intelligence" = '"machine learning" OR "deep learning" OR "artificial intelligence"',
+            "Mental health" = '"mental health" OR depression OR anxiety')
+yrs <- 2020:last_full
+trend <- do.call(rbind, lapply(names(themes), function(t) {
+  hits <- EpiBib_abstract(themes[[t]], years = yrs)
+  data.frame(theme = t, year = yrs,
+             share = as.numeric(table(factor(hits$PY, levels = yrs))) / as.numeric(n_year[as.character(yrs)]))
+}))
+trend$theme <- factor(trend$theme, levels = names(themes))
+
+ggplot(trend, aes(year, share, colour = theme)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1.6) +
+  scale_colour_manual(values = c("#2a78d6", "#eb6834", "#1baf7a"), name = NULL) +
+  scale_y_continuous(labels = function(x) paste0(100 * x, "%"), limits = c(0, NA)) +
+  labs(title = "Themes in the titles and abstracts of coronavirus research",
+       subtitle = "Share of each year's references mentioning the theme (live PubMed search)",
+       x = NULL, y = NULL,
+       caption = "Source: PubMed, courtesy of the U.S. National Library of Medicine.") +
+  theme_epibib()
+```
+
+```{r abstracts-stats, include = FALSE}
+tr <- function(t, y) trend$share[trend$theme == t & trend$year == y]
+```
+
+Long COVID went from `r pct(tr("Long COVID", 2020))` of the references in 2020 to `r pct(tr("Long COVID", last_full))` in `r last_full`, and artificial intelligence from `r pct(tr("Artificial intelligence", 2020))` to `r pct(tr("Artificial intelligence", last_full))`. Mental health, a theme from the first months of the pandemic, kept growing too, from `r pct(tr("Mental health", 2020))` in 2020 to `r pct(tr("Mental health", last_full))` in `r last_full`.
+
+## Languages
+
+```{r languages, include = FALSE}
+lt <- all[all$PY >= 1970 & all$PY <= last_full, ]
+eng <- tapply(lt$LT == "ENG", cut(lt$PY, c(1969, 1979, 1989, 1999, 2009, 2019, last_full),
+                                   labels = c("1970s", "1980s", "1990s", "2000s", "2010s", paste0("2020-", last_full))), mean)
+others <- sort(table(all$LT[all$LT != "ENG"]), decreasing = TRUE)
+```
+
+`r pct(mean(all$LT == "ENG", na.rm = TRUE))` of the references are in English, and the share keeps rising: `r pct(eng[["1970s"]])` in the 1970s, `r pct(eng[["2000s"]])` in the 2000s, `r pct(eng[[length(eng)]])` since 2020. The next languages are `r paste(names(others)[1:4], collapse = ", ")` (PubMed's codes), each under 1%.
+
+---
+
+*Data: PubMed, courtesy of the U.S. National Library of Medicine. See [Data and methods](data-methods.html) for how the data are built and their limits.*

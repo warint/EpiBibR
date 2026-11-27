@@ -1,4 +1,4 @@
-# EpiBib_plot_growth
+# Research output per year
 
 How fast is coronavirus research growing? Plots the number of references
 per publication year (log scale), marks the SARS (2003), MERS (2012) and

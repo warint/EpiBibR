@@ -2,7 +2,7 @@
 % Please edit documentation in R/EpiBib.R
 \name{EpiBib_country}
 \alias{EpiBib_country}
-\title{EpiBib_country}
+\title{Search references by the first author's country}
 \usage{
 EpiBib_country(country = NULL, years = NULL)
 }

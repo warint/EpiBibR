@@ -1,4 +1,4 @@
-# EpiBib_clear_cache
+# Delete the cached data
 
 Deletes the EpiBibR data cached on disk and in memory. The data will be
 downloaded again the next time a function needs it.

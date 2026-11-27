@@ -1,4 +1,4 @@
-# EpiBib_plot_topics
+# MeSH topics by year
 
 What is coronavirus research about, and how does it shift? A heatmap of
 the most frequent MeSH terms by publication year, as the share of that

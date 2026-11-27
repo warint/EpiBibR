@@ -2,7 +2,7 @@
 % Please edit documentation in R/pubmed.R
 \name{EpiBib_add_abstracts}
 \alias{EpiBib_add_abstracts}
-\title{EpiBib_add_abstracts}
+\title{Add abstracts from PubMed to references}
 \usage{
 EpiBib_add_abstracts(data)
 }

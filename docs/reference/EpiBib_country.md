@@ -1,4 +1,4 @@
-# EpiBib_country
+# Search references by the first author's country
 
 Searches references by the country of the first author's affiliation,
 e.g. `"CANADA"`, `"USA"` or `"UNITED KINGDOM"`.

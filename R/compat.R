@@ -1,7 +1,7 @@
 # Functions from EpiBibR 0.1.0, kept so that existing code keeps working. They
 # now use the PubMed data of EpiBibR 0.4.0 (see EpiBib_references()).
 
-#' epibibr_data
+#' Search with several criteria (EpiBibR 0.1.0)
 #'
 #' @description Searches the references with several criteria at once (from
 #'   EpiBibR 0.1.0). Empty arguments are ignored; with no argument, every
@@ -41,7 +41,7 @@ epibibr_data <- function(author = "", year = "", country = "", title = "",
   data
 }
 
-#' epibibr_visual
+#' Preset charts (EpiBibR 0.1.0)
 #'
 #' @description Preset charts from EpiBibR 0.1.0, on all years: references per
 #'   year (\code{"line_1"}, now \code{\link{EpiBib_plot_growth}}), most

@@ -5,12 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>EpiBibR's Reproducible Bibliometric Material • EpiBibR</title>
+<title>Reproducible bibliometric analysis • EpiBibR</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="EpiBibR's Reproducible Bibliometric Material">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Reproducible bibliometric analysis">
+<meta name="description" content="A complete, reproducible bibliometric study with EpiBibR and bibliometrix, on the Long COVID literature.">
+<meta property="og:description" content="A complete, reproducible bibliometric study with EpiBibR and bibliometrix, on the Long COVID literature.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -33,8 +35,14 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/vignette.html">Getting started with EpiBibR</a></li>
-    <li><a class="dropdown-item" href="../articles/reproducibleMaterial.html">EpiBibR's Reproducible Bibliometric Material</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Using EpiBibR</h6></li>
+    <li><a class="dropdown-item" href="../articles/vignette.html">Getting started with EpiBibR</a></li>
+    <li><a class="dropdown-item" href="../articles/data-methods.html">Data and methods</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Analyses</h6></li>
+    <li><a class="dropdown-item" href="../articles/at-a-glance.html">Coronavirus research at a glance</a></li>
+    <li><a class="dropdown-item" href="../articles/reproducibleMaterial.html">Reproducible bibliometric analysis</a></li>
   </ul>
 </li>
       </ul>
@@ -56,215 +64,432 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>EpiBibR's Reproducible Bibliometric Material</h1>
-                        <h4 data-toc-skip class="author">Thierry
-Warin</h4>
+      <h1>Reproducible bibliometric analysis</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/warint/EpiBibR/blob/HEAD/vignettes/reproducibleMaterial.Rmd" class="external-link"><code>vignettes/reproducibleMaterial.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/warint/EpiBibR/blob/HEAD/vignettes/articles/reproducibleMaterial.Rmd" class="external-link"><code>vignettes/articles/reproducibleMaterial.Rmd</code></a></small>
       <div class="d-none name"><code>reproducibleMaterial.Rmd</code></div>
     </div>
 
     
     
-<p>This material reproduces the analysis of Warin (2020), <em>Journal of
-Medical Internet Research</em>, 22(8), e19615, which used the 2020
-version of the data. Since EpiBibR 0.4.0,
-<code>epibibr_data(year = "2020")</code> returns the current PubMed data
-for 2020, so the counts below differ from the article’s figures.</p>
-<div class="section level2">
-<h2 id="bibliometric-analysis">Bibliometric Analysis<a class="anchor" aria-label="anchor" href="#bibliometric-analysis"></a>
-</h2>
-<p>The <em>Bibliometrix</em> package allows a thorough bibliometric
-analysis using R. Our EpiBib data have been designed to integrate easily
-with the <em>Bibliometrix</em> package. A shinyapp is also available
-<code>biblioshiny()</code>.</p>
-<div class="section level3">
-<h3 id="biblioshiny">Biblioshiny<a class="anchor" aria-label="anchor" href="#biblioshiny"></a>
-</h3>
-<p>The <a href="https://bibliometrix.org/Biblioshiny.html" class="external-link">biblioshiny</a>
-function has been developed to assist people in their bibliometric
-analysis. By its user-friendly interface, biblioshiny facilitates the
-use of Bibliometrix’s main analysis tools and allows the creation of
-graphs and visuals.</p>
-</div>
-<div class="section level3">
-<h3 id="biblioshiny-procedure-and-examples">Biblioshiny : Procedure and Examples<a class="anchor" aria-label="anchor" href="#biblioshiny-procedure-and-examples"></a>
-</h3>
-<p>This procedure is based on the one made by the creators of the
-Bibliometrix package (Aria and Cuccurullo 2017).</p>
-<p>Step 1 - Load the Bibliometrix package and load the biblioshiny
-function</p>
+<p>EpiBibR was built to make bibliometric studies of coronavirus
+research quick to run and easy to reproduce (<a href="https://doi.org/10.2196/19615" class="external-link">Warin, 2020</a>). This article runs
+a complete study, from the question to the figures, with EpiBibR and <a href="https://www.bibliometrix.org/" class="external-link">bibliometrix</a> (Aria and
+Cuccurullo, 2017). Every result on this page is computed when the site
+is built; run the code to get the same analysis on the current data.</p>
+<p>The question: <strong>what does the research on Long COVID look
+like?</strong> Who works on it, with whom, and on which themes?</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.bibliometrix.org" class="external-link">bibliometrix</a></span><span class="op">)</span></span>
-<span><span class="fu">biblioshiny</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Step 2 - Download an example at the following <a href="https://www.bibliometrix.org/datasets/joi.zip" class="external-link">link</a> . It
-includes all articles published by the Journal of Informetrics from 2007
-to 2017.</p>
-<p>Step 2 - In the Load menu, select ‘Web of Knowledge’ as database and
-‘Plaintext’ as file format.</p>
-<p>Step 3 - Choose and load the file joi.zip using the browse
-button.</p>
-<p>Step 4 - Try the shiny app to create analytics and plots for three
-different level metrics and analysis of three structures of Knowledge
-(K-structures).</p>
-</div>
-<div class="section level3">
-<h3 id="an-algorithmic-systematic-literature-review-of-epibibr">An Algorithmic Systematic Literature Review of EpiBibR<a class="anchor" aria-label="anchor" href="#an-algorithmic-systematic-literature-review-of-epibibr"></a>
-</h3>
-<p>By using Bibliometrix tools to analyse our EpiBibR’s data, we were
-able to propose a simple count of the references on the coronaviruses
-literature and even upgrade the original visuals.</p>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/warint/EpiBibR" class="external-link">EpiBibR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.bibliometrix.org" class="external-link">bibliometrix</a></span><span class="op">)</span></span></code></pre></div>
+<div class="section level2">
+<h2 id="collect-the-references">1. Collect the references<a class="anchor" aria-label="anchor" href="#collect-the-references"></a>
+</h2>
+<p>Long COVID has several names. We search the titles for the usual
+ones, from 2020 on:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Load the packages</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/warint/EpiBibR" class="external-link">EpiBibR</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.bibliometrix.org" class="external-link">bibliometrix</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Retrieve EpiBib_data for 2020</span></span>
-<span><span class="va">M</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/epibibr_data.html">epibibr_data</a></span><span class="op">(</span>year <span class="op">=</span> <span class="st">"2020"</span><span class="op">)</span></span>
-<span></span>
-<span></span>
-<span></span>
-<span><span class="co"># Summary bibliometric results</span></span>
-<span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu">biblioAnalysis</span><span class="op">(</span><span class="va">M</span>, sep <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span>
-<span><span class="va">S</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span>object <span class="op">=</span> <span class="va">results</span>, k <span class="op">=</span> <span class="fl">10</span>, pause <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p>Summary includes info such as the number of documents, the most
-productive authors, the most productive countries and the count of
-articles per year. To assist in understanding this summary, we have
-created these three grapics.</p>
+<code class="sourceCode R"><span><span class="va">terms</span> <span class="op">&lt;-</span> <span class="st">"long covid|long-covid|post-covid|post-acute sequelae|post-acute covid|postacute"</span></span>
+<span><span class="va">lc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/EpiBib_title.html">EpiBib_title</a></span><span class="op">(</span><span class="va">terms</span>, years <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.Date</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"%Y"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">lc</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 11961</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">lc</span><span class="op">$</span><span class="va">PY</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; 2020 2021 2022 2023 2024 2025 2026 </span></span>
+<span><span class="co">#&gt;  256 1062 2043 2390 2399 2153 1658</span></span></code></pre></div>
+<p>Searching the titles finds the references <em>about</em> Long COVID.
+To also find those that only mention it, search titles and abstracts
+live on PubMed with
+<code>EpiBib_abstract('"long covid" OR "post-covid"', years = 2020:2025)</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="reproducibility">2. Make it reproducible<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
+</h2>
+<p>EpiBibR’s data are rebuilt every month from PubMed, where references
+are added and corrected every day. To reproduce a study exactly, record
+the date of the data and save the references you used:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Most Productive Authors</span></span>
-<span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.bibliometrix.org" class="external-link">bibliometrix</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/reshape" class="external-link">reshape2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://nanx.me/ggsci/" class="external-link">ggsci</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://had.co.nz/plyr" class="external-link">plyr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jrnold.github.io/ggthemes/" class="external-link">ggthemes</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wilkelab.org/cowplot/" class="external-link">cowplot</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">plyr</span><span class="fu">::</span><span class="fu">ldply</span><span class="op">(</span><span class="va">S</span>, <span class="va">data.frame</span><span class="op">)</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">.id</span> <span class="op">==</span> <span class="st">"MostProdAuthors"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Articles</span>, <span class="va">Authors.......</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>Authors <span class="op">=</span> <span class="va">Authors.......</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">Articles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Articles</span><span class="op">)</span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">Authors</span> <span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">as.factor</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Authors</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">Authors</span>, <span class="va">Articles</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">Articles</span>, fill <span class="op">=</span> <span class="va">Articles</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>stat<span class="op">=</span><span class="st">"identity"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Authors"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_hc</span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html" class="external-link">rm</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Most Productive Countries</span></span>
-<span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">plyr</span><span class="fu">::</span><span class="fu">ldply</span><span class="op">(</span><span class="va">S</span>, <span class="va">data.frame</span><span class="op">)</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">.id</span> <span class="op">==</span> <span class="st">"MostProdCountries"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Articles</span>, <span class="va">Country</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">Articles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Articles</span><span class="op">)</span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">Country</span> <span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">as.factor</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Country</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">Country</span>, <span class="va">Articles</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">Articles</span>, fill <span class="op">=</span> <span class="va">Articles</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span>stat<span class="op">=</span><span class="st">"identity"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Countries"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_hc</span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html" class="external-link">rm</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Count of articles per year</span></span>
-<span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu">plyr</span><span class="fu">::</span><span class="fu">ldply</span><span class="op">(</span><span class="va">S</span>, <span class="va">data.frame</span><span class="op">)</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">.id</span> <span class="op">==</span> <span class="st">"AnnualProduction"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Year...</span>, <span class="va">Articles</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>Year <span class="op">=</span> <span class="va">Year...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">Year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Year</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">Articles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Articles</span><span class="op">)</span></span>
-<span></span>
-<span></span>
-<span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Year</span>, y <span class="op">=</span> <span class="va">Articles</span>, colour <span class="op">=</span> <span class="va">cond</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#0072B2"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#0072B2"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span> x <span class="op">=</span> <span class="st">""</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">90</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1950</span>,<span class="fl">2020</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_hc</span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html" class="external-link">rm</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">data_date</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="../reference/EpiBib_years.html">EpiBib_years</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">updated</span><span class="op">)</span></span>
+<span><span class="va">data_date</span></span>
+<span><span class="co">#&gt; [1] "2026-11-27"</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span></span>
-<span><span class="fu">ggdraw</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">draw_plot</span><span class="op">(</span><span class="va">p3</span>, <span class="fl">0</span>, <span class="fl">.5</span>, <span class="fl">1</span>, <span class="fl">.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">draw_plot</span><span class="op">(</span><span class="va">p1</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span>, <span class="fl">.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">draw_plot</span><span class="op">(</span><span class="va">p2</span>, <span class="fl">.5</span>, <span class="fl">0</span>, <span class="fl">.5</span>, <span class="fl">.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">draw_plot_label</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0.5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="figure1.png" class="r-plt" alt="(A) Count of Articles, (B) Most Productive Authors and (C) Most Productive Countries" width="70%"><p class="caption">
-</p>
-<ol style="list-style-type: upper-alpha"><li>Count of Articles, (B) Most Productive Authors and (C) Most
-Productive Countries
-
-</li></ol>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS</a></span><span class="op">(</span><span class="va">lc</span>, <span class="st">"long_covid_references.rds"</span><span class="op">)</span>   <span class="co"># the exact data of the study</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/capture.output.html" class="external-link">capture.output</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>, <span class="st">"session_info.txt"</span><span class="op">)</span></span></code></pre></div>
+<p>Publish the <code>.rds</code> file with your code (for instance on
+Zenodo or OSF): it contains citation data only, which NLM allows to
+redistribute with the credit <em>courtesy of the U.S. National Library
+of Medicine</em>. Do not publish abstracts retrieved with
+<code><a href="../reference/EpiBib_add_abstracts.html">EpiBib_add_abstracts()</a></code>: they may be protected by
+copyright.</p>
 </div>
-
-<p>We can also use powerful techniques such as Social Network Theory to
-find potential clusters of topics, clusters of researchers and clusters
-of country collaborations. The U.S. and China produce the bulk of the
-research on coronaviruses.</p>
+<div class="section level2">
+<h2 id="describe-the-literature">3. Describe the literature<a class="anchor" aria-label="anchor" href="#describe-the-literature"></a>
+</h2>
+<p>EpiBibR’s charts work on any subset:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Country Collaboration Network</span></span>
-<span><span class="va">M</span> <span class="op">&lt;-</span> <span class="fu">metaTagExtraction</span><span class="op">(</span><span class="va">M</span>, Field <span class="op">=</span> <span class="st">"AU_CO"</span>, sep <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span>
-<span><span class="va">NetMatrix</span> <span class="op">&lt;-</span> <span class="fu">biblioNetwork</span><span class="op">(</span><span class="va">M</span>, analysis <span class="op">=</span> <span class="st">"collaboration"</span>, network <span class="op">=</span> <span class="st">"countries"</span>, sep <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Plot the network</span></span>
-<span></span>
-<span><span class="va">net1</span> <span class="op">=</span> <span class="fu">networkPlot</span><span class="op">(</span><span class="va">NetMatrix</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">NetMatrix</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, Title <span class="op">=</span> <span class="st">""</span>, type <span class="op">=</span> <span class="st">"sphere"</span>, size<span class="op">=</span><span class="cn">TRUE</span>, remove.multiple<span class="op">=</span><span class="cn">FALSE</span>, labelsize<span class="op">=</span><span class="fl">3</span>, cluster<span class="op">=</span><span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="figure5.png" class="r-plt" alt="Country Collaboration Network" width="60%"><p class="caption">
-Country Collaboration Network
-</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/EpiBib_plot_growth.html">EpiBib_plot_growth</a></span><span class="op">(</span><span class="va">lc</span>, from <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reproducibleMaterial_files/figure-html/growth-1.png" class="r-plt" alt="Line chart of Long COVID references per year since 2020" width="100%"></p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/EpiBib_plot_countries.html">EpiBib_plot_countries</a></span><span class="op">(</span><span class="va">lc</span>, top <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reproducibleMaterial_files/figure-html/countries-1.png" class="r-plt" alt="Bar chart of Long COVID references by first author country, with 95% confidence intervals" width="100%"></p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/EpiBib_plot_journals.html">EpiBib_plot_journals</a></span><span class="op">(</span><span class="va">lc</span>, top <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reproducibleMaterial_files/figure-html/journals-1.png" class="r-plt" alt="Bar chart of the journals with the most Long COVID references" width="100%"></p>
 </div>
-<div class="section level4">
-<h4 id="recommendations">Recommendations<a class="anchor" aria-label="anchor" href="#recommendations"></a>
-</h4>
-<p>For an optimal result with Bibliometrix, the R (≥ 3.3.0) version is
-recommended.</p>
-<p>For an optimal result with EpiBibR, the R: 3.6.1 version is
-recommended.</p>
-<p>To reproduce our work, people will need those following dependencies
-:</p>
+<div class="section level2">
+<h2 id="bibliometric-indicators">4. Bibliometric indicators<a class="anchor" aria-label="anchor" href="#bibliometric-indicators"></a>
+</h2>
+<p><code><a href="../reference/EpiBib_to_bibliometrix.html">EpiBib_to_bibliometrix()</a></code> adapts the data to
+bibliometrix: it puts the MeSH terms in the <code>ID</code> column,
+where bibliometrix expects keywords, without the check tags (HUMANS,
+FEMALE…) and the search terms (COVID-19, SARS-COV-2) that appear in most
+records. Here we also drop “POST-ACUTE COVID-19 SYNDROME”, which is the
+subject of every reference.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">M</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/EpiBib_to_bibliometrix.html">EpiBib_to_bibliometrix</a></span><span class="op">(</span><span class="va">lc</span>, drop_terms <span class="op">=</span> <span class="st">"POST-ACUTE COVID-19 SYNDROME"</span><span class="op">)</span></span>
+<span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/bibliometrix/man/biblioAnalysis.html" class="external-link">biblioAnalysis</a></span><span class="op">(</span><span class="va">M</span>, sep <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span>
+<span><span class="va">S</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">results</span>, k <span class="op">=</span> <span class="fl">10</span>, pause <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>The main indicators:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">info</span> <span class="op">&lt;-</span> <span class="va">S</span><span class="op">$</span><span class="va">MainInformationDF</span></span>
+<span><span class="va">keep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Timespan"</span>, <span class="st">"Sources (Journals, Books, etc)"</span>, <span class="st">"Documents"</span>, <span class="st">"Annual Growth Rate %"</span>,</span>
+<span>          <span class="st">"Authors"</span>, <span class="st">"Single-authored docs"</span>, <span class="st">"Co-Authors per Doc"</span>, <span class="st">"Author's Keywords (DE)"</span>,</span>
+<span>          <span class="st">"Keywords Plus (ID)"</span><span class="op">)</span></span>
+<span><span class="va">info</span> <span class="op">&lt;-</span> <span class="va">info</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">Description</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">keep</span>, <span class="op">]</span></span>
+<span><span class="va">info</span><span class="op">$</span><span class="va">Description</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">Description</span><span class="op">)</span> <span class="op">==</span> <span class="st">"Keywords Plus (ID)"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"MeSH terms (ID)"</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">info</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Indicator"</span>, <span class="st">"Value"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Indicator</th>
+<th align="left">Value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Timespan</td>
+<td align="left">2020:2026</td>
+</tr>
+<tr class="even">
+<td align="left">Sources (Journals, Books, etc)</td>
+<td align="left">2747</td>
+</tr>
+<tr class="odd">
+<td align="left">Documents</td>
+<td align="left">11961</td>
+</tr>
+<tr class="even">
+<td align="left">Annual Growth Rate %</td>
+<td align="left">36.53</td>
+</tr>
+<tr class="odd">
+<td align="left">MeSH terms (ID)</td>
+<td align="left">4510</td>
+</tr>
+<tr class="even">
+<td align="left">Author’s Keywords (DE)</td>
+<td align="left">15945</td>
+</tr>
+<tr class="odd">
+<td align="left">Authors</td>
+<td align="left">57013</td>
+</tr>
+<tr class="even">
+<td align="left">Single-authored docs</td>
+<td align="left">865</td>
+</tr>
+<tr class="odd">
+<td align="left">Co-Authors per Doc</td>
+<td align="left">7.87</td>
+</tr>
+</tbody>
+</table>
+<p>Citation indicators are missing: PubMed does not count citations. For
+citations, match the DOIs (<code>DI</code> column) with a citation
+database such as <a href="https://openalex.org/" class="external-link">OpenAlex</a>.</p>
+<p>The most productive authors and journals:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">S</span><span class="op">$</span><span class="va">MostProdAuthors</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Author"</span>, <span class="st">"References"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Author</th>
+<th align="left">References</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">FERNÁNDEZ-DE-LAS-PEÑAS C</td>
+<td align="left">118</td>
+</tr>
+<tr class="even">
+<td align="left">WANG Y</td>
+<td align="left">82</td>
+</tr>
+<tr class="odd">
+<td align="left">ZHANG Y</td>
+<td align="left">81</td>
+</tr>
+<tr class="even">
+<td align="left">PELUSO MJ</td>
+<td align="left">78</td>
+</tr>
+<tr class="odd">
+<td align="left">LI Y</td>
+<td align="left">71</td>
+</tr>
+<tr class="even">
+<td align="left">CHEN Y</td>
+<td align="left">67</td>
+</tr>
+<tr class="odd">
+<td align="left">WANG J</td>
+<td align="left">58</td>
+</tr>
+<tr class="even">
+<td align="left">LI J</td>
+<td align="left">56</td>
+</tr>
+<tr class="odd">
+<td align="left">ARENDT-NIELSEN L</td>
+<td align="left">54</td>
+</tr>
+<tr class="even">
+<td align="left">WANG X</td>
+<td align="left">54</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">S</span><span class="op">$</span><span class="va">MostRelSources</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Journal"</span>, <span class="st">"References"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="85%">
+<col width="14%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Journal</th>
+<th align="left">References</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">CUREUS</td>
+<td align="left">264</td>
+</tr>
+<tr class="even">
+<td align="left">JOURNAL OF CLINICAL MEDICINE</td>
+<td align="left">238</td>
+</tr>
+<tr class="odd">
+<td align="left">SCIENTIFIC REPORTS</td>
+<td align="left">219</td>
+</tr>
+<tr class="even">
+<td align="left">PLOS ONE</td>
+<td align="left">200</td>
+</tr>
+<tr class="odd">
+<td align="left">INTERNATIONAL JOURNAL OF ENVIRONMENTAL RESEARCH AND
+PUBLIC HEALTH</td>
+<td align="left">160</td>
+</tr>
+<tr class="even">
+<td align="left">FRONTIERS IN IMMUNOLOGY</td>
+<td align="left">137</td>
+</tr>
+<tr class="odd">
+<td align="left">BMJ OPEN</td>
+<td align="left">131</td>
+</tr>
+<tr class="even">
+<td align="left">FRONTIERS IN PUBLIC HEALTH</td>
+<td align="left">127</td>
+</tr>
+<tr class="odd">
+<td align="left">FRONTIERS IN MEDICINE</td>
+<td align="left">114</td>
+</tr>
+<tr class="even">
+<td align="left">MEDRXIV : THE PREPRINT SERVER FOR HEALTH SCIENCES</td>
+<td align="left">98</td>
+</tr>
+</tbody>
+</table>
+<p>Authors are listed as PubMed gives them, surname and initials, so
+namesakes are counted together: check the top names before drawing
+conclusions about individuals.</p>
+</div>
+<div class="section level2">
+<h2 id="international-collaboration">5. International collaboration<a class="anchor" aria-label="anchor" href="#international-collaboration"></a>
+</h2>
+<p><code>AU_CO</code> gives the first author’s country. To see
+collaborations, bibliometrix finds the countries of <strong>all</strong>
+the authors’ affiliations:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Mc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/bibliometrix/man/metaTagExtraction.html" class="external-link">metaTagExtraction</a></span><span class="op">(</span><span class="va">M</span>, Field <span class="op">=</span> <span class="st">"AU_CO"</span>, sep <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span>
+<span><span class="va">n_countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/strsplit.html" class="external-link">strsplit</a></span><span class="op">(</span><span class="va">Mc</span><span class="op">$</span><span class="va">AU_CO</span>, <span class="st">";"</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/na.fail.html" class="external-link">na.omit</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">collab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="va">n_countries</span> <span class="op">&gt;=</span> <span class="fl">2</span>, <span class="va">Mc</span><span class="op">$</span><span class="va">PY</span>, <span class="va">mean</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">collab</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 2020 2021 2022 2023 2024 2025 2026 </span></span>
+<span><span class="co">#&gt; 11.7 15.3 17.5 17.5 16.3 18.5 16.7</span></span></code></pre></div>
+<p>17.0% of the references on Long COVID have authors from two or more
+countries. bibliometrix’s <code><a href="https://rdrr.io/pkg/bibliometrix/man/biblioNetwork.html" class="external-link">biblioNetwork()</a></code> counts, for each
+pair of countries, the references they co-sign. The most frequent
+pairs:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">net</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/bibliometrix/man/biblioNetwork.html" class="external-link">biblioNetwork</a></span><span class="op">(</span><span class="va">Mc</span>, analysis <span class="op">=</span> <span class="st">"collaboration"</span>, network <span class="op">=</span> <span class="st">"countries"</span>, sep <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span>
+<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">net</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
+<span><span class="va">m</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">lower.tri</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
+<span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">m</span> <span class="op">&gt;</span> <span class="fl">0</span>, arr.ind <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">pairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>pair <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">[</span><span class="va">idx</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="st">"–"</span>, <span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">toupper</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">[</span><span class="va">idx</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                    n <span class="op">=</span> <span class="va">m</span><span class="op">[</span><span class="va">idx</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">pairs</span> <span class="op">&lt;-</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pairs</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">pairs</span><span class="op">$</span><span class="va">n</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">15</span><span class="op">)</span></span>
+<span><span class="va">pairs</span><span class="op">$</span><span class="va">pair</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">pairs</span><span class="op">$</span><span class="va">pair</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">pairs</span><span class="op">$</span><span class="va">pair</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">pairs</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">pair</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#2a78d6"</span>, width <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">n</span><span class="op">)</span>, hjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.2</span>, size <span class="op">=</span> <span class="fl">3.1</span>, colour <span class="op">=</span> <span class="st">"#52514e"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>mult <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Countries that co-sign Long COVID research"</span>,</span>
+<span>       subtitle <span class="op">=</span> <span class="st">"References with authors from both countries (all affiliations)"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">"References"</span>, y <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>       caption <span class="op">=</span> <span class="st">"Source: PubMed, courtesy of the U.S. National Library of Medicine."</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/theme_epibib.html">theme_epibib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, axis.line.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reproducibleMaterial_files/figure-html/pairs-1.png" class="r-plt" alt="Bar chart of the 15 pairs of countries that co-sign the most references on Long COVID" width="100%"></p>
+<p>For a network view,
+<code>networkPlot(net, n = 25, type = "fruchterman", cluster = "louvain")</code>
+draws the same links as a graph. bibliometrix reads countries from
+affiliations written in many formats, so some are missed: treat the
+figures as orders of magnitude.</p>
+</div>
+<div class="section level2">
+<h2 id="themes">6. Themes<a class="anchor" aria-label="anchor" href="#themes"></a>
+</h2>
+<p>A thematic map (Cobo et al., 2011) groups MeSH terms that appear
+together into themes, and places each theme by its
+<strong>centrality</strong> (how linked it is to the other themes) and
+its <strong>density</strong> (how developed it is internally):</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/bibliometrix/man/thematicMap.html" class="external-link">thematicMap</a></span><span class="op">(</span><span class="va">M</span>, field <span class="op">=</span> <span class="st">"ID"</span>, n <span class="op">=</span> <span class="fl">250</span>, minfreq <span class="op">=</span> <span class="fl">5</span>, stemming <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                  size <span class="op">=</span> <span class="fl">0.5</span>, n.labels <span class="op">=</span> <span class="fl">3</span>, repel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">tm</span><span class="op">$</span><span class="va">map</span></span></code></pre></div>
+<p><img src="reproducibleMaterial_files/figure-html/thematic-1.png" class="r-plt" alt="Thematic map of Long COVID research: MeSH term clusters placed by centrality and density" width="100%"></p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="va">tm</span><span class="op">$</span><span class="va">clusters</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">tm</span><span class="op">$</span><span class="va">clusters</span><span class="op">$</span><span class="va">freq</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"freq"</span>, <span class="st">"rcentrality"</span>, <span class="st">"rdensity"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">cl</span>, col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Theme"</span>, <span class="st">"Occurrences"</span>, <span class="st">"Centrality rank"</span>, <span class="st">"Density rank"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Theme</th>
+<th align="right">Occurrences</th>
+<th align="right">Centrality rank</th>
+<th align="right">Density rank</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">risk factors</td>
+<td align="right">3972</td>
+<td align="right">7</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">quality of life</td>
+<td align="right">3483</td>
+<td align="right">6</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">depression</td>
+<td align="right">2129</td>
+<td align="right">5</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
+<td align="left">biomarkers</td>
+<td align="right">1871</td>
+<td align="right">4</td>
+<td align="right">5</td>
+</tr>
+<tr class="odd">
+<td align="left">qualitative research</td>
+<td align="right">1236</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">covid-19 drug treatment</td>
+<td align="right">321</td>
+<td align="right">2</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">olfaction disorders</td>
+<td align="right">159</td>
+<td align="right">1</td>
+<td align="right">7</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><a href="https://github.com/warint/EpiBibR" class="external-link">EpiBibR</a></li>
-<li><a href="https://github.com/massimoaria/bibliometrix" class="external-link">Bibliometrix</a></li>
-<li><a href="https://github.com/tidyverse" class="external-link">tidyverse</a></li>
-<li><a href="https://github.com/hadley/plyr" class="external-link">plyr</a></li>
-<li><a href="https://github.com/nanxstats/ggsci" class="external-link">ggsci</a></li>
-<li><a href="https://github.com/jrnold/ggthemes" class="external-link">ggthemes</a></li>
-<li><a href="https://github.com/wilkelab/cowplot" class="external-link">cowplot</a></li>
+<li>
+<strong>Motor themes</strong> (top right) are central and developed:
+they structure the field.</li>
+<li>
+<strong>Basic themes</strong> (bottom right) are central but less
+developed: the field’s general ground.</li>
+<li>
+<strong>Niche themes</strong> (top left) are developed but
+isolated.</li>
+<li>
+<strong>Emerging or declining themes</strong> (bottom left) are
+neither.</li>
 </ul>
 </div>
-<div class="section level4">
-<h4 id="to-go-further">To go further<a class="anchor" aria-label="anchor" href="#to-go-further"></a>
-</h4>
+<div class="section level2">
+<h2 id="abstracts-optional">7. Abstracts (optional)<a class="anchor" aria-label="anchor" href="#abstracts-optional"></a>
+</h2>
+<p>For text analyses, <code><a href="../reference/EpiBib_add_abstracts.html">EpiBib_add_abstracts()</a></code> retrieves the
+abstracts live from PubMed (they are not redistributed with
+EpiBibR):</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sample_refs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/EpiBib_add_abstracts.html">EpiBib_add_abstracts</a></span><span class="op">(</span><span class="va">lc</span><span class="op">[</span><span class="va">lc</span><span class="op">$</span><span class="va">PY</span> <span class="op">==</span> <span class="fl">2021</span>, <span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">50</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">sample_refs</span><span class="op">$</span><span class="va">AB</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.46</span></span></code></pre></div>
+<p>Here, 46% of the references have an abstract (letters and editorials
+usually do not). Keep abstracts for your own analyses: they may be
+protected by copyright.</p>
+</div>
+<div class="section level2">
+<h2 id="with-biblioshiny">8. With biblioshiny<a class="anchor" aria-label="anchor" href="#with-biblioshiny"></a>
+</h2>
+<p><a href="https://www.bibliometrix.org/home/index.php/layout/biblioshiny" class="external-link">biblioshiny</a>
+is the point-and-click interface of bibliometrix. Save the prepared
+data, then load them in biblioshiny:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/save.html" class="external-link">save</a></span><span class="op">(</span><span class="va">M</span>, file <span class="op">=</span> <span class="st">"long_covid.RData"</span><span class="op">)</span>  <span class="co"># biblioshiny expects an object named M</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/bibliometrix/man/biblioshiny.html" class="external-link">biblioshiny</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co"># In biblioshiny, open the Data menu and load "long_covid.RData" as a</span></span>
+<span><span class="co"># bibliometrix file.</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
 <ul>
-<li><a href="https://bibliometrix.org/Biblioshiny.html" class="external-link">A shiny app by
-Bibliometrix</a></li>
-<li><a href="https://www.bibliometrix.org/biblioshiny/assets/player/KeynoteDHTMLPlayer.html#0" class="external-link">biblioshiny
-tutorial</a></li>
-<li><a href="https://www.youtube.com/watch?v=9YwVhFEovCA&amp;feature=youtu.be" class="external-link">Bibliometrics
-(17): The Biblioshiny App For Non-Coders | Bibliometrix R Package
-(video)</a></li>
-<li><a href="https://bibliometrix.org/index.html" class="external-link">Bibliometrix</a></li>
+<li>Aria, M. and Cuccurullo, C. (2017). bibliometrix: An R-tool for
+comprehensive science mapping analysis. <em>Journal of
+Informetrics</em>, 11(4), 959-975. <a href="https://doi.org/10.1016/j.joi.2017.08.007" class="external-link uri">https://doi.org/10.1016/j.joi.2017.08.007</a>
+</li>
+<li>Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E. and Herrera,
+F. (2011). An approach for detecting, quantifying, and visualizing the
+evolution of a research field: A practical application to the Fuzzy Sets
+Theory field. <em>Journal of Informetrics</em>, 5(1), 146-166. <a href="https://doi.org/10.1016/j.joi.2010.10.002" class="external-link uri">https://doi.org/10.1016/j.joi.2010.10.002</a>
+</li>
+<li>Warin, T. (2020). Global Research on Coronaviruses: An R Package.
+<em>Journal of Medical Internet Research</em>, 22(8), e19615. <a href="https://doi.org/10.2196/19615" class="external-link uri">https://doi.org/10.2196/19615</a>
+</li>
 </ul>
+<p><em>Data: PubMed, courtesy of the U.S. National Library of Medicine,
+as of 2026-11-27.</em></p>
 </div>
-</div>
-</div>
-</main>
-</div>
-  <aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
 
@@ -279,5 +504,11 @@ tutorial</a></li>
 </div>
 
     </footer>
-</body>
+</div>
+
+
+
+
+
+  </body>
 </html>

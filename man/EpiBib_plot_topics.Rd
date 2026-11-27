@@ -2,7 +2,7 @@
 % Please edit documentation in R/plots.R
 \name{EpiBib_plot_topics}
 \alias{EpiBib_plot_topics}
-\title{EpiBib_plot_topics}
+\title{MeSH topics by year}
 \usage{
 EpiBib_plot_topics(
   data = EpiBib_references(years = 2020:as.integer(format(Sys.Date(), "\%Y"))),

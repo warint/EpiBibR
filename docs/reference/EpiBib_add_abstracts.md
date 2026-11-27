@@ -1,4 +1,4 @@
-# EpiBib_add_abstracts
+# Add abstracts from PubMed to references
 
 Adds the abstracts (column `AB`) to a set of references by retrieving
 them live from PubMed. Abstracts may be protected by copyright: use them

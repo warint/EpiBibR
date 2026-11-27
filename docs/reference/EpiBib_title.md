@@ -1,4 +1,4 @@
-# EpiBib_title
+# Search references by keywords in the title
 
 Searches references by keywords in the title.
 

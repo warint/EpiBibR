@@ -4,6 +4,8 @@
 
 <!-- badges: start -->
 [![Update data](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml/badge.svg)](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml)
+[![Data loads](https://img.shields.io/github/downloads/warint/EpiBibR/data/manifest.csv?label=data%20loads&color=2a78d6)](https://warint.github.io/EpiBibR/articles/data-methods.html#usage)
+[![Data files downloaded](https://img.shields.io/github/downloads/warint/EpiBibR/data/total?label=data%20files%20downloaded&color=2a78d6)](https://warint.github.io/EpiBibR/articles/data-methods.html#usage)
 <!-- badges: end -->
 
 EpiBibR is an R package to easily access bibliographic data on COVID-19 and other coronaviruses (SARS, MERS). It gives R users the citation data of more than 540,000 PubMed references (journal articles, letters, news, reviews…) published from 1949 to today, rebuilt from PubMed **every month**, and ready-made charts that answer the common questions about this literature.
@@ -183,6 +185,24 @@ EpiBib_plot_topics(EpiBib_references(years = 2020:2026))
 
 ![Heatmap of the top 20 MeSH terms by year, sorted by trend](man/figures/README-topics.png)
 
+### Where is it published?
+
+``` r
+EpiBib_plot_journals(EpiBib_references(years = 2020:2026))
+```
+
+![Top 15 journals by number of references since 2020](man/figures/README-journals.png)
+
+### How do countries' shares change?
+
+``` r
+EpiBib_plot_country_trends()
+```
+
+![Share of each year's references for the five leading countries, 2003 to today](man/figures/README-country-trends.png)
+
+All the analyses, with their results, are in the articles [Coronavirus research at a glance](https://warint.github.io/EpiBibR/articles/at-a-glance.html) and [Reproducible bibliometric analysis](https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html).
+
 # What to do after using EpiBibR
 
 ## Read the articles
@@ -191,19 +211,20 @@ Every reference has its PubMed ID (`ID`), so you can open it at `https://pubmed.
 
 ## Bibliometric analysis
 
-The [bibliometrix](https://www.bibliometrix.org/) package (and its Shiny app, `biblioshiny()`) works directly on EpiBibR data:
+The columns follow the conventions of the [bibliometrix](https://www.bibliometrix.org/) package (and its Shiny app, `biblioshiny()`). `EpiBib_to_bibliometrix()` completes the adaptation: it puts the MeSH terms in the `ID` column, where bibliometrix expects keywords.
 
 ``` r
 library(bibliometrix)
 
-M <- EpiBib_references(years = 2020)
+M <- EpiBib_to_bibliometrix(EpiBib_title("long covid", years = 2020:2025))
 results <- biblioAnalysis(M)
 summary(results, k = 10)
-plot(x = results, k = 10, pause = FALSE)
 
-# Growth of the most frequent authors' keywords
-kword <- KeywordGrowth(M, Tag = "DE", sep = ";", top = 15, cdf = TRUE)
+# Themes: clusters of MeSH terms by centrality and density
+thematicMap(M, field = "ID", n = 250, minfreq = 5)$map
 ```
+
+The article [Reproducible bibliometric analysis](https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html) runs a complete study this way, with its results.
 
 ## Citation
 
@@ -219,7 +240,7 @@ For an analysis of this literature, see Warin, T. (2021). Global Research on Cor
 
 ## Keeping the data up to date
 
-[A GitHub Action](https://github.com/warint/EpiBibR/blob/master/.github/workflows/update-data.yml) rebuilds the data from PubMed on the 1st of every month with [`data-raw/build_data.R`](data-raw/build_data.R) and replaces the files on the `data` release. You can also run it by hand from the repository's [Actions tab](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml) ("Update data", tick "Rebuild every year" for a full rebuild).
+[A GitHub Action](https://github.com/warint/EpiBibR/blob/master/.github/workflows/update-data.yml) rebuilds the data from PubMed on the 1st of every month with [`data-raw/build_data.R`](data-raw/build_data.R) and replaces the files on the `data` release.
 
 ## Acknowledgements
 

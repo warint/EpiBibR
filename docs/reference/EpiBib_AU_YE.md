@@ -1,4 +1,4 @@
-# EpiBib_AU_YE
+# Search references by author and year
 
 Searches references by author and year.
 
@@ -27,6 +27,5 @@ Data frame with the references from the selected author and year(s).
 ``` r
 # \donttest{
 df <- EpiBib_AU_YE(author = "yang", year = 2020)
-#> EpiBibR: downloading 78183 references from 2020 (11.6 MB)
 # }
 ```

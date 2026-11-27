@@ -17,7 +17,7 @@
   grid = "#e1e0d9", axis = "#c3c2b7", surface = "#fcfcfb"
 )
 
-#' theme_epibib
+#' The EpiBibR chart theme
 #'
 #' @description The ggplot2 theme used by the EpiBibR charts: light surface,
 #'   hairline grid, recessive axes.
@@ -57,7 +57,7 @@ theme_epibib <- function(base_size = 11) {
 
 # ---- growth ------------------------------------------------------------------
 
-#' EpiBib_plot_growth
+#' Research output per year
 #'
 #' @description How fast is coronavirus research growing? Plots the number of
 #'   references per publication year (log scale), marks the SARS (2003), MERS
@@ -132,7 +132,7 @@ EpiBib_plot_growth <- function(data = NULL, from = 1960) {
 
 # ---- countries ---------------------------------------------------------------
 
-#' EpiBib_plot_countries
+#' Research output by first author's country
 #'
 #' @description Which countries produce coronavirus research? Ranks countries by
 #'   the number of references whose first author is based there, with each
@@ -204,7 +204,7 @@ EpiBib_plot_countries <- function(data = EpiBib_references(years = "all"), top =
   "CORONAVIRUS 229E, HUMAN", "CORONAVIRUS OC43, HUMAN"
 )
 
-#' EpiBib_plot_topics
+#' MeSH topics by year
 #'
 #' @description What is coronavirus research about, and how does it shift? A
 #'   heatmap of the most frequent MeSH terms by publication year, as the share
@@ -271,4 +271,143 @@ EpiBib_plot_topics <- function(
     ) +
     theme_epibib() +
     ggplot2::theme(panel.grid.major = ggplot2::element_blank(), axis.line.x = ggplot2::element_blank())
+}
+
+# ---- journals ----------------------------------------------------------------
+
+#' Top journals in coronavirus research
+#'
+#' @description Where is coronavirus research published? Ranks journals by
+#'   number of references and reports how concentrated publication is: the
+#'   number of journals, the share of the top journals and how many journals
+#'   publish half of all references.
+#'
+#' @param data Data frame from an EpiBibR function. Defaults to 2020 onwards.
+#' @param top Number of journals shown.
+#'
+#' @return A ggplot; its \code{$data} is the journal table.
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' EpiBib_plot_journals(EpiBib_references(years = 2020:2022))
+#' }
+EpiBib_plot_journals <- function(
+    data = EpiBib_references(years = 2020:as.integer(format(Sys.Date(), "%Y"))),
+    top = 15) {
+  .epibib_need_ggplot()
+  so <- data$SO[!is.na(data$SO) & nzchar(data$SO)]
+  if (!length(so)) stop("No references with a journal.", call. = FALSE)
+  tab <- sort(table(so), decreasing = TRUE)
+  share <- as.numeric(tab) / length(so)
+  half <- which(cumsum(share) >= 0.5)[1]
+  out <- data.frame(journal = names(tab), n = as.integer(tab), share = share,
+                    stringsAsFactors = FALSE)
+  tab <- utils::head(out, top)
+  # Long journal titles are shortened for the axis; the full title is in $data.
+  short <- ifelse(nchar(tab$journal) > 45, paste0(substr(tab$journal, 1, 43), "\u2026"), tab$journal)
+  tab$label_axis <- factor(short, levels = rev(unique(short)))
+  tab$label <- sprintf("%s  (%.1f%%)", .fmt(tab$n), 100 * tab$share)
+  pal <- .epibib_col
+  ggplot2::ggplot(tab, ggplot2::aes(.data$n, .data$label_axis)) +
+    ggplot2::geom_col(fill = pal$blue, width = 0.7) +
+    ggplot2::geom_text(ggplot2::aes(label = .data$label), hjust = -0.1, size = 3.1,
+                       colour = pal$ink2) +
+    ggplot2::scale_x_continuous(labels = .fmt,
+                                expand = ggplot2::expansion(mult = c(0, 0.25))) +
+    ggplot2::labs(
+      title = "Where coronavirus research is published",
+      subtitle = sprintf(
+        "%s journals  \u00b7  top %d = %.1f%% of references  \u00b7  half of all references in %s journals",
+        .fmt(nrow(out)), nrow(tab), 100 * sum(tab$share), .fmt(half)),
+      x = "References", y = NULL, caption = .epibib_caption()
+    ) +
+    theme_epibib() +
+    ggplot2::theme(panel.grid.major.y = ggplot2::element_blank(),
+                   axis.line.x = ggplot2::element_blank())
+}
+
+# ---- country trends ------------------------------------------------------------
+
+#' Country shares of coronavirus research over time
+#'
+#' @description How does each country's weight in coronavirus research change?
+#'   Plots, for the leading countries, their share of each year's references
+#'   with a known first-author country, and reports the largest gain and loss
+#'   between the first and the last full year.
+#'
+#' @param data Data frame from an EpiBibR function. Defaults to 2003 onwards.
+#' @param countries Countries to show (as in \code{AU_CO}, e.g.
+#'   \code{c("USA", "CHINA")}). By default, the five largest producers.
+#' @param min_records Years with fewer references with a known country are left
+#'   out.
+#'
+#' @return A ggplot; its \code{$data} is the country-by-year table.
+#' @export
+#'
+#' @examples
+#' \donttest{
+#' EpiBib_plot_country_trends(EpiBib_references(years = 2010:2025))
+#' }
+EpiBib_plot_country_trends <- function(
+    data = EpiBib_references(years = 2003:as.integer(format(Sys.Date(), "%Y"))),
+    countries = NULL, min_records = 300) {
+  .epibib_need_ggplot()
+  d <- data[!is.na(data$AU_CO) & !is.na(data$PY), c("PY", "AU_CO")]
+  totals <- table(d$PY)
+  keep_years <- as.integer(names(totals)[totals >= min_records])
+  d <- d[d$PY %in% keep_years, ]
+  if (!nrow(d)) stop("Not enough references with a known country.", call. = FALSE)
+  if (is.null(countries)) {
+    countries <- names(utils::head(sort(table(d$AU_CO), decreasing = TRUE), 5))
+  }
+  countries <- toupper(countries)
+  if (length(countries) > 8) stop("Show at most 8 countries.", call. = FALSE)
+  grid <- expand.grid(year = sort(keep_years), country = countries, stringsAsFactors = FALSE)
+  counts <- table(factor(d$PY, levels = sort(keep_years)), factor(d$AU_CO, levels = countries))
+  grid$n <- as.integer(counts[cbind(as.character(grid$year), grid$country)])
+  grid$total <- as.integer(totals[as.character(grid$year)])
+  grid$share <- grid$n / grid$total
+  grid$country <- factor(grid$country, levels = countries)
+
+  this_year <- as.integer(format(Sys.Date(), "%Y"))
+  full_years <- setdiff(sort(keep_years), this_year)
+  first <- min(full_years); last <- max(full_years)
+  delta <- sapply(countries, function(cn) {
+    100 * (grid$share[grid$country == cn & grid$year == last] -
+           grid$share[grid$country == cn & grid$year == first])
+  })
+  up <- which.max(delta); down <- which.min(delta)
+  stats <- sprintf("%d-%d: largest gain %s (%+.1f pp), largest loss %s (%+.1f pp)",
+                   first, last, countries[up], delta[up], countries[down], delta[down])
+
+  slots <- c("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300",
+             "#6250d6", "#e34948")[seq_along(countries)]
+  # End labels, spaced so that they do not overlap.
+  ends <- grid[grid$year == max(grid$year), ]
+  ends <- ends[order(ends$share), ]
+  gap <- 0.045 * max(grid$share, na.rm = TRUE)
+  ends$y <- ends$share
+  for (i in seq_len(nrow(ends))[-1]) ends$y[i] <- max(ends$y[i], ends$y[i - 1] + gap)
+  pal <- .epibib_col
+  ggplot2::ggplot(grid, ggplot2::aes(.data$year, .data$share, colour = .data$country)) +
+    ggplot2::geom_line(linewidth = 0.7) +
+    ggplot2::geom_point(size = 1.4) +
+    ggplot2::geom_text(data = ends, ggplot2::aes(y = .data$y, label = .data$country),
+                       hjust = 0, nudge_x = 0.4, size = 3.1, colour = pal$ink2,
+                       show.legend = FALSE) +
+    ggplot2::coord_cartesian(clip = "off") +
+    ggplot2::scale_colour_manual(values = stats::setNames(slots, countries), name = NULL) +
+    ggplot2::scale_y_continuous(labels = function(x) paste0(100 * x, "%")) +
+    ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.02))) +
+    ggplot2::labs(
+      title = "Country shares of coronavirus research",
+      subtitle = stats,
+      x = NULL, y = "Share of the year's references (known country)",
+      caption = paste0(if (this_year %in% keep_years) sprintf("%d: year to date. ", this_year),
+                       sprintf("Years with fewer than %s references with a known country are left out.\n",
+                               .fmt(min_records)), .epibib_caption())
+    ) +
+    theme_epibib() +
+    ggplot2::theme(plot.margin = ggplot2::margin(12, 110, 10, 12))
 }

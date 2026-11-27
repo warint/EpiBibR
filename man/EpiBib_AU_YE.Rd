@@ -2,7 +2,7 @@
 % Please edit documentation in R/EpiBib.R
 \name{EpiBib_AU_YE}
 \alias{EpiBib_AU_YE}
-\title{EpiBib_AU_YE}
+\title{Search references by author and year}
 \usage{
 EpiBib_AU_YE(author = NULL, year = NULL)
 }

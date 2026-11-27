@@ -2,7 +2,7 @@
 % Please edit documentation in R/plots.R
 \name{EpiBib_plot_growth}
 \alias{EpiBib_plot_growth}
-\title{EpiBib_plot_growth}
+\title{Research output per year}
 \usage{
 EpiBib_plot_growth(data = NULL, from = 1960)
 }

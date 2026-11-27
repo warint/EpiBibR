@@ -1,198 +1,311 @@
-# EpiBibR's Reproducible Bibliometric Material
+# Reproducible bibliometric analysis
 
-This material reproduces the analysis of Warin (2020), *Journal of
-Medical Internet Research*, 22(8), e19615, which used the 2020 version
-of the data. Since EpiBibR 0.4.0, `epibibr_data(year = "2020")` returns
-the current PubMed data for 2020, so the counts below differ from the
-article’s figures.
+EpiBibR was built to make bibliometric studies of coronavirus research
+quick to run and easy to reproduce ([Warin,
+2020](https://doi.org/10.2196/19615)). This article runs a complete
+study, from the question to the figures, with EpiBibR and
+[bibliometrix](https://www.bibliometrix.org/) (Aria and Cuccurullo,
+2017). Every result on this page is computed when the site is built; run
+the code to get the same analysis on the current data.
 
-## Bibliometric Analysis
-
-The *Bibliometrix* package allows a thorough bibliometric analysis using
-R. Our EpiBib data have been designed to integrate easily with the
-*Bibliometrix* package. A shinyapp is also available `biblioshiny()`.
-
-### Biblioshiny
-
-The [biblioshiny](https://bibliometrix.org/Biblioshiny.html) function
-has been developed to assist people in their bibliometric analysis. By
-its user-friendly interface, biblioshiny facilitates the use of
-Bibliometrix’s main analysis tools and allows the creation of graphs and
-visuals.
-
-### Biblioshiny : Procedure and Examples
-
-This procedure is based on the one made by the creators of the
-Bibliometrix package (Aria and Cuccurullo 2017).
-
-Step 1 - Load the Bibliometrix package and load the biblioshiny function
+The question: **what does the research on Long COVID look like?** Who
+works on it, with whom, and on which themes?
 
 ``` r
-library(bibliometrix)
-biblioshiny()
-```
-
-Step 2 - Download an example at the following
-[link](https://www.bibliometrix.org/datasets/joi.zip) . It includes all
-articles published by the Journal of Informetrics from 2007 to 2017.
-
-Step 2 - In the Load menu, select ‘Web of Knowledge’ as database and
-‘Plaintext’ as file format.
-
-Step 3 - Choose and load the file joi.zip using the browse button.
-
-Step 4 - Try the shiny app to create analytics and plots for three
-different level metrics and analysis of three structures of Knowledge
-(K-structures).
-
-### An Algorithmic Systematic Literature Review of EpiBibR
-
-By using Bibliometrix tools to analyse our EpiBibR’s data, we were able
-to propose a simple count of the references on the coronaviruses
-literature and even upgrade the original visuals.
-
-``` r
-# Load the packages
 library(EpiBibR)
 library(bibliometrix)
+```
 
-# Retrieve EpiBib_data for 2020
-M <- epibibr_data(year = "2020")
+## 1. Collect the references
 
+Long COVID has several names. We search the titles for the usual ones,
+from 2020 on:
 
+``` r
+terms <- "long covid|long-covid|post-covid|post-acute sequelae|post-acute covid|postacute"
+lc <- EpiBib_title(terms, years = 2020:as.integer(format(Sys.Date(), "%Y")))
+nrow(lc)
+#> [1] 11961
+table(lc$PY)
+#> 
+#> 2020 2021 2022 2023 2024 2025 2026 
+#>  256 1062 2043 2390 2399 2153 1658
+```
 
-# Summary bibliometric results
+Searching the titles finds the references *about* Long COVID. To also
+find those that only mention it, search titles and abstracts live on
+PubMed with
+`EpiBib_abstract('"long covid" OR "post-covid"', years = 2020:2025)`.
+
+## 2. Make it reproducible
+
+EpiBibR’s data are rebuilt every month from PubMed, where references are
+added and corrected every day. To reproduce a study exactly, record the
+date of the data and save the references you used:
+
+``` r
+data_date <- max(EpiBib_years()$updated)
+data_date
+#> [1] "2026-11-27"
+```
+
+``` r
+saveRDS(lc, "long_covid_references.rds")   # the exact data of the study
+writeLines(capture.output(sessionInfo()), "session_info.txt")
+```
+
+Publish the `.rds` file with your code (for instance on Zenodo or OSF):
+it contains citation data only, which NLM allows to redistribute with
+the credit *courtesy of the U.S. National Library of Medicine*. Do not
+publish abstracts retrieved with
+[`EpiBib_add_abstracts()`](https://warint.github.io/EpiBibR/reference/EpiBib_add_abstracts.md):
+they may be protected by copyright.
+
+## 3. Describe the literature
+
+EpiBibR’s charts work on any subset:
+
+``` r
+EpiBib_plot_growth(lc, from = 2020)
+```
+
+![Line chart of Long COVID references per year since
+2020](reproducibleMaterial_files/figure-html/growth-1.png)
+
+``` r
+EpiBib_plot_countries(lc, top = 12)
+```
+
+![Bar chart of Long COVID references by first author country, with 95%
+confidence
+intervals](reproducibleMaterial_files/figure-html/countries-1.png)
+
+``` r
+EpiBib_plot_journals(lc, top = 12)
+```
+
+![Bar chart of the journals with the most Long COVID
+references](reproducibleMaterial_files/figure-html/journals-1.png)
+
+## 4. Bibliometric indicators
+
+[`EpiBib_to_bibliometrix()`](https://warint.github.io/EpiBibR/reference/EpiBib_to_bibliometrix.md)
+adapts the data to bibliometrix: it puts the MeSH terms in the `ID`
+column, where bibliometrix expects keywords, without the check tags
+(HUMANS, FEMALE…) and the search terms (COVID-19, SARS-COV-2) that
+appear in most records. Here we also drop “POST-ACUTE COVID-19
+SYNDROME”, which is the subject of every reference.
+
+``` r
+M <- EpiBib_to_bibliometrix(lc, drop_terms = "POST-ACUTE COVID-19 SYNDROME")
 results <- biblioAnalysis(M, sep = ";")
-S <- summary(object = results, k = 10, pause = FALSE)
+S <- summary(results, k = 10, pause = FALSE, verbose = FALSE)
 ```
 
-Summary includes info such as the number of documents, the most
-productive authors, the most productive countries and the count of
-articles per year. To assist in understanding this summary, we have
-created these three grapics.
+The main indicators:
 
 ``` r
-# Most Productive Authors
+info <- S$MainInformationDF
+keep <- c("Timespan", "Sources (Journals, Books, etc)", "Documents", "Annual Growth Rate %",
+          "Authors", "Single-authored docs", "Co-Authors per Doc", "Author's Keywords (DE)",
+          "Keywords Plus (ID)")
+info <- info[trimws(info$Description) %in% keep, ]
+info$Description[trimws(info$Description) == "Keywords Plus (ID)"] <- "MeSH terms (ID)"
+knitr::kable(info, row.names = FALSE, col.names = c("Indicator", "Value"))
+```
 
-library(bibliometrix)
-library(reshape2)
+| Indicator                      | Value     |
+|:-------------------------------|:----------|
+| Timespan                       | 2020:2026 |
+| Sources (Journals, Books, etc) | 2747      |
+| Documents                      | 11961     |
+| Annual Growth Rate %           | 36.53     |
+| MeSH terms (ID)                | 4510      |
+| Author’s Keywords (DE)         | 15945     |
+| Authors                        | 57013     |
+| Single-authored docs           | 865       |
+| Co-Authors per Doc             | 7.87      |
+
+Citation indicators are missing: PubMed does not count citations. For
+citations, match the DOIs (`DI` column) with a citation database such as
+[OpenAlex](https://openalex.org/).
+
+The most productive authors and journals:
+
+``` r
+knitr::kable(S$MostProdAuthors[, 1:2], col.names = c("Author", "References"))
+```
+
+| Author                   | References |
+|:-------------------------|:-----------|
+| FERNÁNDEZ-DE-LAS-PEÑAS C | 118        |
+| WANG Y                   | 82         |
+| ZHANG Y                  | 81         |
+| PELUSO MJ                | 78         |
+| LI Y                     | 71         |
+| CHEN Y                   | 67         |
+| WANG J                   | 58         |
+| LI J                     | 56         |
+| ARENDT-NIELSEN L         | 54         |
+| WANG X                   | 54         |
+
+``` r
+knitr::kable(S$MostRelSources, col.names = c("Journal", "References"))
+```
+
+| Journal | References |
+|:---|:---|
+| CUREUS | 264 |
+| JOURNAL OF CLINICAL MEDICINE | 238 |
+| SCIENTIFIC REPORTS | 219 |
+| PLOS ONE | 200 |
+| INTERNATIONAL JOURNAL OF ENVIRONMENTAL RESEARCH AND PUBLIC HEALTH | 160 |
+| FRONTIERS IN IMMUNOLOGY | 137 |
+| BMJ OPEN | 131 |
+| FRONTIERS IN PUBLIC HEALTH | 127 |
+| FRONTIERS IN MEDICINE | 114 |
+| MEDRXIV : THE PREPRINT SERVER FOR HEALTH SCIENCES | 98 |
+
+Authors are listed as PubMed gives them, surname and initials, so
+namesakes are counted together: check the top names before drawing
+conclusions about individuals.
+
+## 5. International collaboration
+
+`AU_CO` gives the first author’s country. To see collaborations,
+bibliometrix finds the countries of **all** the authors’ affiliations:
+
+``` r
+Mc <- metaTagExtraction(M, Field = "AU_CO", sep = ";")
+n_countries <- vapply(strsplit(Mc$AU_CO, ";"), function(x) length(unique(na.omit(x))), 1)
+collab <- tapply(n_countries >= 2, Mc$PY, mean)
+round(100 * collab, 1)
+#> 2020 2021 2022 2023 2024 2025 2026 
+#> 11.7 15.3 17.5 17.5 16.3 18.5 16.7
+```
+
+17.0% of the references on Long COVID have authors from two or more
+countries. bibliometrix’s
+[`biblioNetwork()`](https://rdrr.io/pkg/bibliometrix/man/biblioNetwork.html)
+counts, for each pair of countries, the references they co-sign. The
+most frequent pairs:
+
+``` r
+net <- biblioNetwork(Mc, analysis = "collaboration", network = "countries", sep = ";")
+m <- as.matrix(net)
+diag(m) <- 0
+m[lower.tri(m)] <- 0
+idx <- which(m > 0, arr.ind = TRUE)
+pairs <- data.frame(pair = paste(toupper(rownames(m)[idx[, 1]]), "–", toupper(colnames(m)[idx[, 2]])),
+                    n = m[idx])
+pairs <- utils::head(pairs[order(-pairs$n), ], 15)
+pairs$pair <- factor(pairs$pair, levels = rev(pairs$pair))
+
 library(ggplot2)
-library(ggsci)
-library(tidyverse)
-library(plyr)
-library(ggthemes)
-library(cowplot)
-
-df <- plyr::ldply(S, data.frame)
-df <- subset(df, .id == "MostProdAuthors", select = c(Articles, Authors.......))
-df <- df %>% dplyr::rename(Authors = Authors.......)
-
-df$Articles <- as.numeric(df$Articles)
-df$Authors <-as.factor(df$Authors)
-
-p1 <- ggplot(df, aes(x = reorder(Authors, Articles), y = Articles, fill = Articles)) +
-  geom_bar(stat="identity") +
-  coord_flip() +
-  labs(x = "Authors") +
-  theme_hc()
-
-rm(df)
-
-# Most Productive Countries
-
-df <- plyr::ldply(S, data.frame)
-df <- subset(df, .id == "MostProdCountries", select = c(Articles, Country))
-
-df$Articles <- as.numeric(df$Articles)
-df$Country <-as.factor(df$Country)
-
-p2 <- ggplot(df, aes(x = reorder(Country, Articles), y = Articles, fill = Articles)) +
-  geom_bar(stat="identity") +
-  coord_flip() +
-  labs(x = "Countries") +
-  theme_hc()
-
-rm(df)
-
-# Count of articles per year
-
-df <- plyr::ldply(S, data.frame)
-df <- subset(df, .id == "AnnualProduction", select = c(Year..., Articles))
-df <- df %>% dplyr::rename(Year = Year...)
-
-df$Year <- as.numeric(as.character(df$Year))
-df$Articles <- as.numeric(df$Articles)
-
-
-p3 <- ggplot(df, aes(x = Year, y = Articles, colour = cond)) +
-  geom_line(colour = "#0072B2") +
-  geom_point(colour = "#0072B2") +
-  labs( x = "") +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1)) +
-  scale_x_continuous(breaks = seq(1950,2020, 5)) +
-  theme_hc()
-
-rm(df)
+ggplot(pairs, aes(n, pair)) +
+  geom_col(fill = "#2a78d6", width = 0.7) +
+  geom_text(aes(label = n), hjust = -0.2, size = 3.1, colour = "#52514e") +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(title = "Countries that co-sign Long COVID research",
+       subtitle = "References with authors from both countries (all affiliations)",
+       x = "References", y = NULL,
+       caption = "Source: PubMed, courtesy of the U.S. National Library of Medicine.") +
+  theme_epibib() +
+  theme(panel.grid.major.y = element_blank(), axis.line.x = element_blank())
 ```
+
+![Bar chart of the 15 pairs of countries that co-sign the most
+references on Long
+COVID](reproducibleMaterial_files/figure-html/pairs-1.png)
+
+For a network view,
+`networkPlot(net, n = 25, type = "fruchterman", cluster = "louvain")`
+draws the same links as a graph. bibliometrix reads countries from
+affiliations written in many formats, so some are missed: treat the
+figures as orders of magnitude.
+
+## 6. Themes
+
+A thematic map (Cobo et al., 2011) groups MeSH terms that appear
+together into themes, and places each theme by its **centrality** (how
+linked it is to the other themes) and its **density** (how developed it
+is internally):
 
 ``` r
-
-ggdraw() +
-  draw_plot(p3, 0, .5, 1, .5) +
-  draw_plot(p1, 0, 0, .5, .5) +
-  draw_plot(p2, .5, 0, .5, .5) +
-  draw_plot_label(c("A", "B", "C"), c(0, 0, 0.5), c(1, 0.5, 0.5), size = 15)
+tm <- thematicMap(M, field = "ID", n = 250, minfreq = 5, stemming = FALSE,
+                  size = 0.5, n.labels = 3, repel = TRUE)
+tm$map
 ```
 
-![(A) Count of Articles, (B) Most Productive Authors and (C) Most
-Productive Countries](figure1.png)
-
-1.  Count of Articles, (B) Most Productive Authors and (C) Most
-    Productive Countries
-
-We can also use powerful techniques such as Social Network Theory to
-find potential clusters of topics, clusters of researchers and clusters
-of country collaborations. The U.S. and China produce the bulk of the
-research on coronaviruses.
+![Thematic map of Long COVID research: MeSH term clusters placed by
+centrality and
+density](reproducibleMaterial_files/figure-html/thematic-1.png)
 
 ``` r
-# Country Collaboration Network
-M <- metaTagExtraction(M, Field = "AU_CO", sep = ";")
-NetMatrix <- biblioNetwork(M, analysis = "collaboration", network = "countries", sep = ";")
-
-# Plot the network
-
-net1 = networkPlot(NetMatrix, n = dim(NetMatrix)[1], Title = "", type = "sphere", size=TRUE, remove.multiple=FALSE, labelsize=3, cluster="none")
+cl <- tm$clusters[order(-tm$clusters$freq), c("name", "freq", "rcentrality", "rdensity")]
+knitr::kable(cl, col.names = c("Theme", "Occurrences", "Centrality rank", "Density rank"))
 ```
 
-![Country Collaboration Network](figure5.png)
+| Theme                   | Occurrences | Centrality rank | Density rank |
+|:------------------------|------------:|----------------:|-------------:|
+| risk factors            |        3972 |               7 |            2 |
+| quality of life         |        3483 |               6 |            6 |
+| depression              |        2129 |               5 |            3 |
+| biomarkers              |        1871 |               4 |            5 |
+| qualitative research    |        1236 |               3 |            4 |
+| covid-19 drug treatment |         321 |               2 |            1 |
+| olfaction disorders     |         159 |               1 |            7 |
 
-Country Collaboration Network
+- **Motor themes** (top right) are central and developed: they structure
+  the field.
+- **Basic themes** (bottom right) are central but less developed: the
+  field’s general ground.
+- **Niche themes** (top left) are developed but isolated.
+- **Emerging or declining themes** (bottom left) are neither.
 
-#### Recommendations
+## 7. Abstracts (optional)
 
-For an optimal result with Bibliometrix, the R (≥ 3.3.0) version is
-recommended.
+For text analyses,
+[`EpiBib_add_abstracts()`](https://warint.github.io/EpiBibR/reference/EpiBib_add_abstracts.md)
+retrieves the abstracts live from PubMed (they are not redistributed
+with EpiBibR):
 
-For an optimal result with EpiBibR, the R: 3.6.1 version is recommended.
+``` r
+sample_refs <- EpiBib_add_abstracts(lc[lc$PY == 2021, ][1:50, ])
+mean(!is.na(sample_refs$AB))
+#> [1] 0.46
+```
 
-To reproduce our work, people will need those following dependencies :
+Here, 46% of the references have an abstract (letters and editorials
+usually do not). Keep abstracts for your own analyses: they may be
+protected by copyright.
 
-- [EpiBibR](https://github.com/warint/EpiBibR)
-- [Bibliometrix](https://github.com/massimoaria/bibliometrix)
-- [tidyverse](https://github.com/tidyverse)
-- [plyr](https://github.com/hadley/plyr)
-- [ggsci](https://github.com/nanxstats/ggsci)
-- [ggthemes](https://github.com/jrnold/ggthemes)
-- [cowplot](https://github.com/wilkelab/cowplot)
+## 8. With biblioshiny
 
-#### To go further
+[biblioshiny](https://www.bibliometrix.org/home/index.php/layout/biblioshiny)
+is the point-and-click interface of bibliometrix. Save the prepared
+data, then load them in biblioshiny:
 
-- [A shiny app by
-  Bibliometrix](https://bibliometrix.org/Biblioshiny.html)
-- [biblioshiny
-  tutorial](https://www.bibliometrix.org/biblioshiny/assets/player/KeynoteDHTMLPlayer.html#0)
-- [Bibliometrics (17): The Biblioshiny App For Non-Coders \|
-  Bibliometrix R Package
-  (video)](https://www.youtube.com/watch?v=9YwVhFEovCA&feature=youtu.be)
-- [Bibliometrix](https://bibliometrix.org/index.html)
+``` r
+save(M, file = "long_covid.RData")  # biblioshiny expects an object named M
+biblioshiny()
+# In biblioshiny, open the Data menu and load "long_covid.RData" as a
+# bibliometrix file.
+```
+
+## References
+
+- Aria, M. and Cuccurullo, C. (2017). bibliometrix: An R-tool for
+  comprehensive science mapping analysis. *Journal of Informetrics*,
+  11(4), 959-975. <https://doi.org/10.1016/j.joi.2017.08.007>
+- Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E. and Herrera, F.
+  (2011). An approach for detecting, quantifying, and visualizing the
+  evolution of a research field: A practical application to the Fuzzy
+  Sets Theory field. *Journal of Informetrics*, 5(1), 146-166.
+  <https://doi.org/10.1016/j.joi.2010.10.002>
+- Warin, T. (2020). Global Research on Coronaviruses: An R Package.
+  *Journal of Medical Internet Research*, 22(8), e19615.
+  <https://doi.org/10.2196/19615>
+
+*Data: PubMed, courtesy of the U.S. National Library of Medicine, as of
+2026-11-27.*

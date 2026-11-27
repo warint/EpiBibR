@@ -1,4 +1,4 @@
-# EpiBib_author
+# Search references by author
 
 Searches references by author name.
 
@@ -30,8 +30,6 @@ Data frame with the references from the selected author.
 ``` r
 # \donttest{
 df <- EpiBib_author("Yang")
-#> EpiBibR: downloading 27107 references from 2026 (5.5 MB)
 df <- EpiBib_author("Colson", years = "all")
-#> EpiBibR: downloading 313,023 references from 77 year(s) (55.9 MB)
 # }
 ```

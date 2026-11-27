@@ -7,7 +7,7 @@
   data[grepl(pattern, data[[col]], ignore.case = TRUE), , drop = FALSE]
 }
 
-#' EpiBib_references
+#' Load the references for selected years
 #'
 #' @description Retrieves the bibliographic data frame for the selected years.
 #'
@@ -29,7 +29,7 @@ EpiBib_references <- function(years = NULL, refresh = FALSE) {
   .epibib_data(years = years, refresh = refresh)
 }
 
-#' EpiBib_author
+#' Search references by author
 #'
 #' @description Searches references by author name.
 #'
@@ -48,7 +48,7 @@ EpiBib_author <- function(author = NULL, years = NULL) {
   .epibib_filter(.epibib_data(years), "AU", author)
 }
 
-#' EpiBib_country
+#' Search references by the first author's country
 #'
 #' @description Searches references by the country of the first author's
 #'   affiliation, e.g. \code{"CANADA"}, \code{"USA"} or \code{"UNITED KINGDOM"}.
@@ -68,7 +68,7 @@ EpiBib_country <- function(country = NULL, years = NULL) {
   .epibib_filter(.epibib_data(years), "AU_CO", country)
 }
 
-#' EpiBib_title
+#' Search references by keywords in the title
 #'
 #' @description Searches references by keywords in the title.
 #'
@@ -87,7 +87,7 @@ EpiBib_title <- function(title = NULL, years = NULL) {
   .epibib_filter(.epibib_data(years), "TI", title)
 }
 
-#' EpiBib_year
+#' Load the references of given years
 #'
 #' @description Retrieves all references published in the given year(s).
 #'
@@ -105,7 +105,7 @@ EpiBib_year <- function(year = NULL) {
   .epibib_data(years = year)
 }
 
-#' EpiBib_source
+#' Search references by journal
 #'
 #' @description Searches references by journal (full title, e.g.
 #'   \code{"LANCET"}).
@@ -124,7 +124,7 @@ EpiBib_source <- function(source = NULL, years = NULL) {
   .epibib_filter(.epibib_data(years), "SO", source)
 }
 
-#' EpiBib_AU_YE
+#' Search references by author and year
 #'
 #' @description Searches references by author and year.
 #'

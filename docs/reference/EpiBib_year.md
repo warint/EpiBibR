@@ -1,4 +1,4 @@
-# EpiBib_year
+# Load the references of given years
 
 Retrieves all references published in the given year(s).
 

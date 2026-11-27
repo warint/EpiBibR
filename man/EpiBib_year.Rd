@@ -2,7 +2,7 @@
 % Please edit documentation in R/EpiBib.R
 \name{EpiBib_year}
 \alias{EpiBib_year}
-\title{EpiBib_year}
+\title{Load the references of given years}
 \usage{
 EpiBib_year(year = NULL)
 }

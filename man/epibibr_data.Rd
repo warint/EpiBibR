@@ -2,7 +2,7 @@
 % Please edit documentation in R/compat.R
 \name{epibibr_data}
 \alias{epibibr_data}
-\title{epibibr_data}
+\title{Search with several criteria (EpiBibR 0.1.0)}
 \usage{
 epibibr_data(
   author = "",

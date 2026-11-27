@@ -1,4 +1,4 @@
-# epibibr_data
+# Search with several criteria (EpiBibR 0.1.0)
 
 Searches the references with several criteria at once (from EpiBibR
 0.1.0). Empty arguments are ignored; with no argument, every reference

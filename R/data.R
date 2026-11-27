@@ -126,7 +126,7 @@
   data
 }
 
-#' EpiBib_years
+#' List the available years
 #'
 #' @description Lists the publication years available in EpiBibR, with the
 #'   number of references and the download size of each year. The data are
@@ -146,7 +146,7 @@ EpiBib_years <- function() {
              size_mb = round(m$size / 1e6, 1), updated = m$updated)
 }
 
-#' EpiBib_clear_cache
+#' Delete the cached data
 #'
 #' @description Deletes the EpiBibR data cached on disk and in memory. The
 #'   data will be downloaded again the next time a function needs it.

@@ -2,7 +2,7 @@
 % Please edit documentation in R/pubmed.R
 \name{EpiBib_abstract}
 \alias{EpiBib_abstract}
-\title{EpiBib_abstract}
+\title{Search titles and abstracts live on PubMed}
 \usage{
 EpiBib_abstract(abstract, years = NULL)
 }

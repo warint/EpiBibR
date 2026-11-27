@@ -1,4 +1,4 @@
-# EpiBib_references
+# Load the references for selected years
 
 Retrieves the bibliographic data frame for the selected years.
 

@@ -37,15 +37,35 @@ reference:
   - EpiBib_plot_growth
   - EpiBib_plot_countries
   - EpiBib_plot_topics
+  - EpiBib_plot_journals
+  - EpiBib_plot_country_trends
   - theme_epibib
+- title: Bibliometrics
+  desc: Prepare the references for the bibliometrix package.
+  contents:
+  - EpiBib_to_bibliometrix
 - title: Functions from EpiBibR 0.1.0
   contents:
   - epibibr_data
   - epibibr_visual
 
 articles:
-- title: Articles
-  navbar: ~
+- title: Using EpiBibR
+  navbar: Using EpiBibR
   contents:
   - vignette
-  - reproducibleMaterial
+  - articles/data-methods
+- title: Analyses
+  navbar: Analyses
+  contents:
+  - articles/at-a-glance
+  - articles/reproducibleMaterial
+
+home:
+  sidebar:
+    structure: [links, license, citation, authors, dev]
+  links:
+  - text: Data release (updated monthly)
+    href: https://github.com/warint/EpiBibR/releases/tag/data
+  - text: "Warin (2020), J Med Internet Res"
+    href: https://doi.org/10.2196/19615

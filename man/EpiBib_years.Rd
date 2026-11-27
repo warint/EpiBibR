@@ -2,7 +2,7 @@
 % Please edit documentation in R/data.R
 \name{EpiBib_years}
 \alias{EpiBib_years}
-\title{EpiBib_years}
+\title{List the available years}
 \usage{
 EpiBib_years()
 }

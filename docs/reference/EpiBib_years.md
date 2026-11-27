@@ -1,4 +1,4 @@
-# EpiBib_years
+# List the available years
 
 Lists the publication years available in EpiBibR, with the number of
 references and the download size of each year. The data are rebuilt from

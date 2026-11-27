@@ -2,9 +2,11 @@ pandoc: 3.6.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  reproducibleMaterial: reproducibleMaterial.html
+  articles/at-a-glance: at-a-glance.html
+  articles/data-methods: data-methods.html
+  articles/reproducibleMaterial: reproducibleMaterial.html
   vignette: vignette.html
-last_built: 2026-11-27T20:03Z
+last_built: 2026-11-27T22:08Z
 urls:
   reference: https://warint.github.io/EpiBibR/reference
   article: https://warint.github.io/EpiBibR/articles

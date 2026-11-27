@@ -232,6 +232,36 @@ trend](https://raw.githubusercontent.com/warint/EpiBibR/master/man/figures/READM
 
 Heatmap of the top 20 MeSH terms by year, sorted by trend
 
+#### Where is it published?
+
+``` r
+EpiBib_plot_journals(EpiBib_references(years = 2020:2026))
+```
+
+![Top 15 journals by number of references since
+2020](https://raw.githubusercontent.com/warint/EpiBibR/master/man/figures/README-journals.png)
+
+Top 15 journals by number of references since 2020
+
+#### How do countries’ shares change?
+
+``` r
+EpiBib_plot_country_trends()
+```
+
+![Share of each year’s references for the five leading countries, 2003
+to
+today](https://raw.githubusercontent.com/warint/EpiBibR/master/man/figures/README-country-trends.png)
+
+Share of each year’s references for the five leading countries, 2003 to
+today
+
+All the analyses, with their results, are in the articles [Coronavirus
+research at a
+glance](https://warint.github.io/EpiBibR/articles/at-a-glance.html) and
+[Reproducible bibliometric
+analysis](https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html).
+
 ## What to do after using EpiBibR
 
 ### Read the articles
@@ -241,20 +271,28 @@ Every reference has its PubMed ID (`ID`), so you can open it at
 
 ### Bibliometric analysis
 
-The [bibliometrix](https://www.bibliometrix.org/) package (and its Shiny
-app, `biblioshiny()`) works directly on EpiBibR data:
+The columns follow the conventions of the
+[bibliometrix](https://www.bibliometrix.org/) package (and its Shiny
+app,
+[`biblioshiny()`](https://rdrr.io/pkg/bibliometrix/man/biblioshiny.html)).
+[`EpiBib_to_bibliometrix()`](https://warint.github.io/EpiBibR/reference/EpiBib_to_bibliometrix.md)
+completes the adaptation: it puts the MeSH terms in the `ID` column,
+where bibliometrix expects keywords.
 
 ``` r
 library(bibliometrix)
 
-M <- EpiBib_references(years = 2020)
+M <- EpiBib_to_bibliometrix(EpiBib_title("long covid", years = 2020:2025))
 results <- biblioAnalysis(M)
 summary(results, k = 10)
-plot(x = results, k = 10, pause = FALSE)
 
-# Growth of the most frequent authors' keywords
-kword <- KeywordGrowth(M, Tag = "DE", sep = ";", top = 15, cdf = TRUE)
+# Themes: clusters of MeSH terms by centrality and density
+thematicMap(M, field = "ID", n = 250, minfreq = 5)$map
 ```
+
+The article [Reproducible bibliometric
+analysis](https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html)
+runs a complete study this way, with its results.
 
 ### Citation
 
@@ -280,7 +318,4 @@ Policies. *JMIR Medical Informatics*, 9(11), e31510.
 Action](https://github.com/warint/EpiBibR/blob/master/.github/workflows/update-data.yml)
 rebuilds the data from PubMed on the 1st of every month with
 [`data-raw/build_data.R`](https://github.com/warint/EpiBibR/blob/master/data-raw/build_data.R)
-and replaces the files on the `data` release. You can also run it by
-hand from the repository’s [Actions
-tab](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml)
-(“Update data”, tick “Rebuild every year” for a full rebuild).
+and replaces the files on the `data` release.

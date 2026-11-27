@@ -62,7 +62,7 @@
   c(.pubmed_ids(term, from, mid), .pubmed_ids(term, mid + 1, to))
 }
 
-#' EpiBib_abstract
+#' Search titles and abstracts live on PubMed
 #'
 #' @description Searches references by keywords in the title or abstract. The
 #'   search runs live on PubMed (field \code{[tiab]}), because abstracts are not
@@ -92,7 +92,7 @@ EpiBib_abstract <- function(abstract, years = NULL) {
   data[data$ID %in% as.integer(ids), , drop = FALSE]
 }
 
-#' EpiBib_add_abstracts
+#' Add abstracts from PubMed to references
 #'
 #' @description Adds the abstracts (column \code{AB}) to a set of references by
 #'   retrieving them live from PubMed. Abstracts may be protected by

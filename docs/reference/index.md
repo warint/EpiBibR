@@ -5,32 +5,32 @@
 Load the references by publication year.
 
 - [`EpiBib_references()`](https://warint.github.io/EpiBibR/reference/EpiBib_references.md)
-  : EpiBib_references
+  : Load the references for selected years
 - [`EpiBib_years()`](https://warint.github.io/EpiBibR/reference/EpiBib_years.md)
-  : EpiBib_years
+  : List the available years
 - [`EpiBib_year()`](https://warint.github.io/EpiBibR/reference/EpiBib_year.md)
-  : EpiBib_year
+  : Load the references of given years
 - [`EpiBib_clear_cache()`](https://warint.github.io/EpiBibR/reference/EpiBib_clear_cache.md)
-  : EpiBib_clear_cache
+  : Delete the cached data
 
 ## Search
 
 Search the references by author, country, title, journal or abstract.
 
 - [`EpiBib_author()`](https://warint.github.io/EpiBibR/reference/EpiBib_author.md)
-  : EpiBib_author
+  : Search references by author
 - [`EpiBib_country()`](https://warint.github.io/EpiBibR/reference/EpiBib_country.md)
-  : EpiBib_country
+  : Search references by the first author's country
 - [`EpiBib_title()`](https://warint.github.io/EpiBibR/reference/EpiBib_title.md)
-  : EpiBib_title
+  : Search references by keywords in the title
 - [`EpiBib_source()`](https://warint.github.io/EpiBibR/reference/EpiBib_source.md)
-  : EpiBib_source
+  : Search references by journal
 - [`EpiBib_AU_YE()`](https://warint.github.io/EpiBibR/reference/EpiBib_AU_YE.md)
-  : EpiBib_AU_YE
+  : Search references by author and year
 - [`EpiBib_abstract()`](https://warint.github.io/EpiBibR/reference/EpiBib_abstract.md)
-  : EpiBib_abstract
+  : Search titles and abstracts live on PubMed
 - [`EpiBib_add_abstracts()`](https://warint.github.io/EpiBibR/reference/EpiBib_add_abstracts.md)
-  : EpiBib_add_abstracts
+  : Add abstracts from PubMed to references
 
 ## Charts
 
@@ -38,17 +38,28 @@ Preset charts on the growth, geography and topics of coronavirus
 research.
 
 - [`EpiBib_plot_growth()`](https://warint.github.io/EpiBibR/reference/EpiBib_plot_growth.md)
-  : EpiBib_plot_growth
+  : Research output per year
 - [`EpiBib_plot_countries()`](https://warint.github.io/EpiBibR/reference/EpiBib_plot_countries.md)
-  : EpiBib_plot_countries
+  : Research output by first author's country
 - [`EpiBib_plot_topics()`](https://warint.github.io/EpiBibR/reference/EpiBib_plot_topics.md)
-  : EpiBib_plot_topics
+  : MeSH topics by year
+- [`EpiBib_plot_journals()`](https://warint.github.io/EpiBibR/reference/EpiBib_plot_journals.md)
+  : Top journals in coronavirus research
+- [`EpiBib_plot_country_trends()`](https://warint.github.io/EpiBibR/reference/EpiBib_plot_country_trends.md)
+  : Country shares of coronavirus research over time
 - [`theme_epibib()`](https://warint.github.io/EpiBibR/reference/theme_epibib.md)
-  : theme_epibib
+  : The EpiBibR chart theme
+
+## Bibliometrics
+
+Prepare the references for the bibliometrix package.
+
+- [`EpiBib_to_bibliometrix()`](https://warint.github.io/EpiBibR/reference/EpiBib_to_bibliometrix.md)
+  : Prepare references for bibliometrix
 
 ## Functions from EpiBibR 0.1.0
 
 - [`epibibr_data()`](https://warint.github.io/EpiBibR/reference/epibibr_data.md)
-  : epibibr_data
+  : Search with several criteria (EpiBibR 0.1.0)
 - [`epibibr_visual()`](https://warint.github.io/EpiBibR/reference/epibibr_visual.md)
-  : epibibr_visual
+  : Preset charts (EpiBibR 0.1.0)

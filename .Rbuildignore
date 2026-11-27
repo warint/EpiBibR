@@ -21,3 +21,4 @@
 ^\.github$
 ^data-build\.log$
 ^CITATION\.cff$
+^vignettes/articles$

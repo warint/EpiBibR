@@ -1,4 +1,4 @@
-# EpiBib_source
+# Search references by journal
 
 Searches references by journal (full title, e.g. `"LANCET"`).
 
