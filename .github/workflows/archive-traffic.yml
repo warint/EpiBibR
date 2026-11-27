@@ -1,0 +1,50 @@
+name: Archive traffic
+
+# GitHub keeps traffic statistics (views, clones, referrers, popular pages)
+# for 14 days only. This workflow saves them every day, with the download
+# counts of the release files, as CSV files on the `traffic` branch.
+#
+# It needs a repository secret TRAFFIC_TOKEN: a fine-grained personal access
+# token for this repository with "Administration: Read-only" permission (the
+# workflow's own token cannot read traffic statistics).
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-traffic
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.repository == 'warint/EpiBibR'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/checkout@v4
+        with:
+          ref: traffic
+          path: traffic
+
+      - name: Archive traffic statistics
+        env:
+          GITHUB_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+        run: python3 .github/scripts/archive_traffic.py "$GITHUB_REPOSITORY" traffic
+
+      - name: Commit
+        working-directory: traffic
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Traffic statistics, $(date -u +%F)"
+          git push
