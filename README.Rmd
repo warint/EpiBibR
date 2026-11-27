@@ -7,7 +7,7 @@ output: github_document
 # EpiBibR
 
 <!-- badges: start -->
-[![Update data](https://github.com/CIRANO-Research-Center/EpiBibR/actions/workflows/update-data.yml/badge.svg)](https://github.com/CIRANO-Research-Center/EpiBibR/actions/workflows/update-data.yml)
+[![Update data](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml/badge.svg)](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml)
 <!-- badges: end -->
 
 EpiBibR is an R package to easily access bibliographic data on COVID-19 and other coronaviruses (SARS, MERS). It gives R users the citation data of more than 540,000 PubMed references (journal articles, letters, news, reviews…) published from 1949 to today, rebuilt from PubMed **every month**, and ready-made charts that answer the common questions about this literature.
@@ -36,7 +36,7 @@ library(EpiBibR)
 
 ## Data by year
 
-The data are stored as one file per publication year on the package's [GitHub Releases](https://github.com/CIRANO-Research-Center/EpiBibR/releases/tag/data). A file is downloaded the first time you need it and cached on disk, so later sessions only download years that have been updated since.
+The data are stored as one file per publication year on the package's [GitHub Releases](https://github.com/warint/EpiBibR/releases/tag/data). A file is downloaded the first time you need it and cached on disk, so later sessions only download years that have been updated since.
 
 Every function has a `years` argument:
 
@@ -223,8 +223,8 @@ For an analysis of this literature, see Warin, T. (2021). Global Research on Cor
 
 ## Keeping the data up to date
 
-The data are hosted and maintained on the [CIRANO-Research-Center/EpiBibR](https://github.com/CIRANO-Research-Center/EpiBibR) repository, where a [GitHub Action](https://github.com/CIRANO-Research-Center/EpiBibR/blob/master/.github/workflows/update-data.yml) rebuilds them from PubMed on the 1st of every month with [`data-raw/build_data.R`](data-raw/build_data.R) and replaces the files on the `data` release. You can also run it by hand from that repository's Actions tab ("Update data", tick "Rebuild every year" for a full rebuild).
+[A GitHub Action](https://github.com/warint/EpiBibR/blob/master/.github/workflows/update-data.yml) rebuilds the data from PubMed on the 1st of every month with [`data-raw/build_data.R`](data-raw/build_data.R) and replaces the files on the `data` release. You can also run it by hand from the repository's [Actions tab](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml) ("Update data", tick "Rebuild every year" for a full rebuild).
 
 ## Acknowledgements
 
-The author would like to thank the Center for Interuniversity Research and Analysis of Organizations (CIRANO, Montreal) for its support, as well as Thibault Senegas, Marine Leroi and Martin Paquette. The usual caveats apply.
+The author would like to thank Thibault Senegas, Marine Leroi and Martin Paquette. The usual caveats apply.

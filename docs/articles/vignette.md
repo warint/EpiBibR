@@ -1,0 +1,286 @@
+# Getting started with EpiBibR
+
+EpiBibR is an R package to easily access bibliographic data on COVID-19
+and other coronaviruses (SARS, MERS). It gives R users the citation data
+of more than 540,000 PubMed references (journal articles, letters, news,
+reviews…) published from 1949 to today, rebuilt from PubMed **every
+month**, and ready-made charts that answer the common questions about
+this literature.
+
+The references are collected from
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/), a free resource developed
+and maintained by the National Center for Biotechnology Information
+(NCBI) at the U.S. National Library of Medicine (NLM). We use the query
+of the Allen Institute for AI’s
+[CORD-19](https://github.com/allenai/cord19) project:
+
+    "COVID-19" OR Coronavirus OR "Corona virus" OR "2019-nCoV" OR "SARS-CoV" OR "MERS-CoV"
+    OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"
+
+EpiBibR can search by author, first author’s country, keyword in the
+title or abstract, year and journal. The columns follow the conventions
+of the [bibliometrix](https://www.bibliometrix.org/) package, so the
+data can go straight into a bibliometric analysis.
+
+## Practical usage
+
+### Installation
+
+``` r
+# install.packages("remotes")
+remotes::install_github("warint/EpiBibR")
+```
+
+``` r
+library(EpiBibR)
+```
+
+### Data by year
+
+The data are stored as one file per publication year on the package’s
+[GitHub Releases](https://github.com/warint/EpiBibR/releases/tag/data).
+A file is downloaded the first time you need it and cached on disk, so
+later sessions only download years that have been updated since.
+
+Every function has a `years` argument:
+
+- `years = NULL` (the default): the current year;
+- `years = 2020:2022`: specific years;
+- `years = "all"`: everything (about 540,000 references, 93 MB to
+  download the first time and about 1 GB in memory).
+
+To see what is available:
+
+``` r
+EpiBib_years()
+#>   year records size_mb    updated
+#>   ...
+```
+
+To download fresh copies, use `EpiBib_references(refresh = TRUE)`; to
+delete the cache, use
+[`EpiBib_clear_cache()`](https://warint.github.io/EpiBibR/reference/EpiBib_clear_cache.md).
+
+### Data, licence and attribution
+
+EpiBibR redistributes **PubMed citation data**: authors, titles,
+journals, dates, identifiers, MeSH terms, keywords and affiliations. NLM
+provides these data free of charge, with no licence agreement, under its
+[terms and
+conditions](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html):
+
+- **Attribution:** citation data courtesy of the U.S. National Library
+  of Medicine. Every EpiBibR chart carries this credit in its caption.
+- **Currency:** the data are rebuilt monthly and may not reflect the
+  most current data available from NLM.
+  [`EpiBib_years()`](https://warint.github.io/EpiBibR/reference/EpiBib_years.md)
+  shows when each year was last updated.
+- **No endorsement:** EpiBibR is not endorsed by NLM.
+
+**Abstracts are not redistributed**, because NLM notes that they may be
+protected by publisher copyright.
+[`EpiBib_abstract()`](https://warint.github.io/EpiBibR/reference/EpiBib_abstract.md)
+searches titles and abstracts live on PubMed, and
+[`EpiBib_add_abstracts()`](https://warint.github.io/EpiBibR/reference/EpiBib_add_abstracts.md)
+retrieves the abstract texts from PubMed for your own use.
+
+Records are filed by their print publication year, so a few articles
+already scheduled for future issues appear under next year. Book
+chapters (NCBI Bookshelf) are not included.
+
+### Data Summary
+
+| Field Tag | Description                                   |
+|-----------|-----------------------------------------------|
+| AU        | Authors                                       |
+| TI        | Document Title                                |
+| PY        | Publication Year                              |
+| DT        | Document Type                                 |
+| MESH      | Medical Subject Headings (MeSH)               |
+| TC        | Times Cited (not available from PubMed: `NA`) |
+| SO        | Journal (full title)                          |
+| J9        | Journal abbreviation (NLM)                    |
+| JI        | ISO journal abbreviation                      |
+| DI        | Digital Object Identifier (DOI)               |
+| ISSN      | ISSN                                          |
+| VOL       | Volume                                        |
+| ISSUE     | Issue Number                                  |
+| LT        | Language                                      |
+| C1        | Author affiliations                           |
+| RP        | First author’s affiliation                    |
+| ID        | PubMed ID                                     |
+| DE        | Authors’ Keywords                             |
+| UT        | Unique Article Identifier (PubMed ID)         |
+| AU_CO     | Country of the first author’s affiliation     |
+| DB        | Bibliographic Database                        |
+
+### How-To
+
+#### Retrieve bibliographic data
+
+``` r
+EpiBib_data <- EpiBib_references()               # current year
+EpiBib_2020 <- EpiBib_references(years = 2020)   # one year
+EpiBib_all  <- EpiBib_references(years = "all")  # everything
+```
+
+#### Search by author
+
+For example, all the articles written by Philippe Colson:
+
+``` r
+colson_articles <- EpiBib_author("Colson", years = "all")
+```
+
+#### Search by the first author’s country
+
+``` r
+canada_articles <- EpiBib_country("canada", years = 2020:2022)
+```
+
+#### Search by author and year
+
+``` r
+yang2021 <- EpiBib_AU_YE(author = "yang", year = 2021)
+```
+
+#### Search with several criteria
+
+[`epibibr_data()`](https://warint.github.io/EpiBibR/reference/epibibr_data.md),
+from the first version of EpiBibR, combines the criteria (empty ones are
+ignored).
+[`epibibr_visual()`](https://warint.github.io/EpiBibR/reference/epibibr_visual.md)
+still draws its three preset charts (`"line_1"`, `"bar_1"`, `"bar_2"`).
+
+``` r
+colson_2020 <- epibibr_data(author = "Colson", year = "2020", country = "france")
+```
+
+#### Search by keywords in the title
+
+``` r
+long_covid <- EpiBib_title("long covid", years = 2021:2025)
+```
+
+#### Search by keywords in the title or abstract
+
+This search runs live on PubMed, which also searches the abstracts. To
+add the abstract texts to your results:
+
+``` r
+hesitancy <- EpiBib_abstract("vaccine hesitancy", years = 2021)
+hesitancy <- EpiBib_add_abstracts(hesitancy)   # adds the AB column, from PubMed
+```
+
+Searching PubMed is faster with a free [NCBI API
+key](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317): put
+`NCBI_API_KEY=your_key` in your `~/.Renviron`.
+
+#### Search by year
+
+``` r
+articles_2020 <- EpiBib_year(2020)
+```
+
+#### Search by journal
+
+``` r
+lancet_articles <- EpiBib_source("lancet", years = 2020)
+```
+
+## Charts
+
+Each chart answers one question and prints its statistics on the figure.
+It returns a ggplot object (requires the ggplot2 package) that you can
+restyle; `p$data` holds the table behind it. Every chart accepts any
+EpiBibR result,
+e.g. `EpiBib_plot_growth(EpiBib_title("vaccin", years = "all"))`.
+
+#### How fast is coronavirus research growing?
+
+``` r
+EpiBib_plot_growth()
+```
+
+![Coronavirus research output per year, log scale, with SARS, MERS and
+COVID-19
+marked](https://raw.githubusercontent.com/warint/EpiBibR/master/man/figures/README-growth.png)
+
+Coronavirus research output per year, log scale, with SARS, MERS and
+COVID-19 marked
+
+#### Which countries produce it?
+
+``` r
+EpiBib_plot_countries(EpiBib_references(years = 2020:2026))
+```
+
+![Share of references by first author’s country, with 95% confidence
+intervals](https://raw.githubusercontent.com/warint/EpiBibR/master/man/figures/README-countries.png)
+
+Share of references by first author’s country, with 95% confidence
+intervals
+
+#### What is it about, and how does that shift?
+
+``` r
+EpiBib_plot_topics(EpiBib_references(years = 2020:2026))
+```
+
+![Heatmap of the top 20 MeSH terms by year, sorted by
+trend](https://raw.githubusercontent.com/warint/EpiBibR/master/man/figures/README-topics.png)
+
+Heatmap of the top 20 MeSH terms by year, sorted by trend
+
+## What to do after using EpiBibR
+
+### Read the articles
+
+Every reference has its PubMed ID (`ID`), so you can open it at
+`https://pubmed.ncbi.nlm.nih.gov/<ID>/`.
+
+### Bibliometric analysis
+
+The [bibliometrix](https://www.bibliometrix.org/) package (and its Shiny
+app, `biblioshiny()`) works directly on EpiBibR data:
+
+``` r
+library(bibliometrix)
+
+M <- EpiBib_references(years = 2020)
+results <- biblioAnalysis(M)
+summary(results, k = 10)
+plot(x = results, k = 10, pause = FALSE)
+
+# Growth of the most frequent authors' keywords
+kword <- KeywordGrowth(M, Tag = "DE", sep = ";", top = 15, cdf = TRUE)
+```
+
+### Citation
+
+``` r
+citation("EpiBibR")
+```
+
+Please cite the package and the article that presents it, and credit the
+U.S. National Library of Medicine as the source of the data:
+
+- Warin, T. (2020). Global Research on Coronaviruses: An R Package.
+  *Journal of Medical Internet Research*, 22(8), e19615.
+  <https://doi.org/10.2196/19615>
+
+For an analysis of this literature, see Warin, T. (2021). Global
+Research on Coronaviruses: Metadata-Based Analysis for Public Health
+Policies. *JMIR Medical Informatics*, 9(11), e31510.
+<https://doi.org/10.2196/31510>
+
+### Keeping the data up to date
+
+[A GitHub
+Action](https://github.com/warint/EpiBibR/blob/master/.github/workflows/update-data.yml)
+rebuilds the data from PubMed on the 1st of every month with
+[`data-raw/build_data.R`](https://github.com/warint/EpiBibR/blob/master/data-raw/build_data.R)
+and replaces the files on the `data` release. You can also run it by
+hand from the repository’s [Actions
+tab](https://github.com/warint/EpiBibR/actions/workflows/update-data.yml)
+(“Update data”, tick “Rebuild every year” for a full rebuild).

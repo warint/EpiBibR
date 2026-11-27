@@ -23,8 +23,8 @@ concurrency:
 
 jobs:
   update:
-    # The data release lives on the CIRANO repository; other copies skip this job.
-    if: github.repository == 'CIRANO-Research-Center/EpiBibR'
+    # Forks skip this job: the data release lives on warint/EpiBibR.
+    if: github.repository == 'warint/EpiBibR'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:

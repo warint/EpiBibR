@@ -36,7 +36,7 @@ to_date   <- arg_value("--to", "3000/12/31")
 out_dir   <- arg_value("--out", "data-build")
 release_base <- arg_value(
   "--release",
-  "https://github.com/CIRANO-Research-Center/EpiBibR/releases/download/data/"
+  "https://github.com/warint/EpiBibR/releases/download/data/"
 )
 
 work_dir <- file.path(out_dir, "work")

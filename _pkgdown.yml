@@ -1,1 +1,51 @@
+url: https://warint.github.io/EpiBibR/
 destination: docs
+
+template:
+  bootstrap: 5
+
+authors:
+  Thierry Warin:
+    href: https://orcid.org/0000-0002-5921-3428
+
+navbar:
+  structure:
+    left: [intro, reference, articles]
+    right: [search, github]
+
+reference:
+- title: Data
+  desc: Load the references by publication year.
+  contents:
+  - EpiBib_references
+  - EpiBib_years
+  - EpiBib_year
+  - EpiBib_clear_cache
+- title: Search
+  desc: Search the references by author, country, title, journal or abstract.
+  contents:
+  - EpiBib_author
+  - EpiBib_country
+  - EpiBib_title
+  - EpiBib_source
+  - EpiBib_AU_YE
+  - EpiBib_abstract
+  - EpiBib_add_abstracts
+- title: Charts
+  desc: Preset charts on the growth, geography and topics of coronavirus research.
+  contents:
+  - EpiBib_plot_growth
+  - EpiBib_plot_countries
+  - EpiBib_plot_topics
+  - theme_epibib
+- title: Functions from EpiBibR 0.1.0
+  contents:
+  - epibibr_data
+  - epibibr_visual
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - vignette
+  - reproducibleMaterial

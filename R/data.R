@@ -5,7 +5,7 @@
 .epibib_env <- new.env(parent = emptyenv())
 
 .epibib_default_url <-
-  "https://github.com/CIRANO-Research-Center/EpiBibR/releases/download/data/"
+  "https://github.com/warint/EpiBibR/releases/download/data/"
 
 # The release folder can be overridden with options(EpiBibR.data_url = "...").
 .epibib_url <- function(file) {
