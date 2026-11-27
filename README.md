@@ -54,6 +54,10 @@ Next, call EpiBibR to make sure everything is installed correctly.
 library(EpiBibR)
 ```
 
+## Data download and cache
+
+The data (about 26,000 references, 18 MB) are hosted on the package's [GitHub Releases](https://github.com/CIRANO-Research-Center/EpiBibR/releases). They are downloaded the first time you call an EpiBibR function and cached on disk, so later sessions work offline. To download a fresh copy, use `EpiBib_references(refresh = TRUE)`; to delete the cache, use `EpiBib_clear_cache()`.
+
 ## Data Summary
 
 | Field Tag | Description                         |

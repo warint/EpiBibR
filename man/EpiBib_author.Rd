@@ -16,7 +16,9 @@ dataframe with only the references from the selected author
 This function allows you to search references by authors.
 }
 \examples{
+\donttest{
 df <- EpiBib_author("Yang")
 df <- EpiBib_author("Ya")
 df <- EpiBib_author("Yang")
+}
 }

@@ -17,7 +17,9 @@ This function allows you to search references by authors' country of origin.
 Be careful. countries can be identified differently. For exemple, United Kingdom vs England.
 }
 \examples{
+\donttest{
 df <- EpiBib_country("Canada")
 df <- EpiBib_country("china")
 df <- EpiBib_country("England")
+}
 }

@@ -5,3 +5,6 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^data-release$
+^\.RData$
+^\.Rhistory$

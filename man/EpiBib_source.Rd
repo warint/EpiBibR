@@ -17,6 +17,8 @@ This function allows you to search references by source
 Be careful, souces' name are only avalailable in an abbreviated form.
 }
 \examples{
+\donttest{
 df <- EpiBib_source("med")
 df <- EpiBib_source("bio")
+}
 }

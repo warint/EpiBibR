@@ -16,5 +16,7 @@ dataframe with only the references including the selected year.
 This function allows you to search references by year.
 }
 \examples{
+\donttest{
 df <- EpiBib_year("2017")
+}
 }

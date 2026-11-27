@@ -1,34 +1,24 @@
-
-
-# downloading the data
-url <- paste0("https://sites.socialdatasciencelab.org/data/epiBib/covid19_pubmed.csv")
-path <- file.path(tempdir(), "temp.csv")
-curl::curl_download(url, path)
-#reading the data
-csv_file <- file.path(paste0(tempdir(), "/temp.csv"))
-EpiBib_data <- read.csv(csv_file)
-  
-
-
-
-
 # Function 1: Retrieving Bibliographic Data
 
 #' EpiBib_references
 #'
 #' @description this function allows you to retrieve the complete medical bibliographic dataframe.
 #'
+#' @param refresh If \code{TRUE}, download the data again even if a cached
+#'   copy exists.
+#'
 #' @return The complete bibliographic dataframe
 #' @export
-#' @import curl
 #' 
 #' @examples
+#' \donttest{
 #' EpiBib_data <- EpiBib_references()
+#' }
 
 
 
-EpiBib_references <- function() {
-  EpiBib_data
+EpiBib_references <- function(refresh = FALSE) {
+  .epibib_data(refresh = refresh)
 }
 
 
@@ -46,11 +36,14 @@ EpiBib_references <- function() {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_author("Yang")
 #' df <- EpiBib_author("Ya")
 #' df <- EpiBib_author("Yang")
+#' }
 
 EpiBib_author <- function(author) {
+  EpiBib_data <- .epibib_data()
   if (missing(author)) {
     EpiBib_data
   } else {
@@ -74,11 +67,14 @@ EpiBib_author <- function(author) {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_country("Canada")
 #' df <- EpiBib_country("china")
 #' df <- EpiBib_country("England")
+#' }
 
 EpiBib_country <- function(country) {
+  EpiBib_data <- .epibib_data()
   if (missing(country)) {
     EpiBib_data
   } else {
@@ -100,11 +96,14 @@ EpiBib_country <- function(country) {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_title("pandemic")
 #' df <- EpiBib_title("coronaVir")
+#' }
 
 
 EpiBib_title <- function(title) {
+  EpiBib_data <- .epibib_data()
   if (missing(title)) {
     EpiBib_data
   } else {
@@ -127,10 +126,13 @@ EpiBib_title <- function(title) {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_year("2017")
+#' }
 
 
 EpiBib_year <- function(year) {
+  EpiBib_data <- .epibib_data()
   if (missing(year)) {
     EpiBib_data
   } else {
@@ -154,11 +156,14 @@ EpiBib_year <- function(year) {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_source("med")
 #' df <- EpiBib_source("bio")
+#' }
 
 
 EpiBib_source <- function(source) {
+  EpiBib_data <- .epibib_data()
   if (missing(source)) {
     EpiBib_data
   } else {
@@ -181,11 +186,13 @@ EpiBib_source <- function(source) {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_abstract("coronav")
 #' df <- EpiBib_abstract("issue")
-#'
+#' }
 
 EpiBib_abstract <- function(abstract) {
+  EpiBib_data <- .epibib_data()
   if (missing(abstract)) {
     EpiBib_data
   } else {
@@ -207,11 +214,14 @@ EpiBib_abstract <- function(abstract) {
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' df <- EpiBib_AU_YE(author = "yang", year = 2005)
+#' }
 
 
 
 EpiBib_AU_YE <- function(author = NULL, year = NULL) {
+  EpiBib_data <- .epibib_data()
   if (is.null(author) & is.null(year)) {
     EpiBib_data
   } else if (is.null(author)) {

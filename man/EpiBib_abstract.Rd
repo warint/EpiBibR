@@ -16,7 +16,8 @@ dataframe with only the references including the selected word in the title.
 This function allows you to search references by keywords in the title.
 }
 \examples{
+\donttest{
 df <- EpiBib_abstract("coronav")
 df <- EpiBib_abstract("issue")
-
+}
 }

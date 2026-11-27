@@ -4,7 +4,11 @@
 \alias{EpiBib_references}
 \title{EpiBib_references}
 \usage{
-EpiBib_references()
+EpiBib_references(refresh = FALSE)
+}
+\arguments{
+\item{refresh}{If \code{TRUE}, download the data again even if a cached
+copy exists.}
 }
 \value{
 The complete bibliographic dataframe
@@ -13,5 +17,7 @@ The complete bibliographic dataframe
 this function allows you to retrieve the complete medical bibliographic dataframe.
 }
 \examples{
+\donttest{
 EpiBib_data <- EpiBib_references()
+}
 }

@@ -18,5 +18,7 @@ dataframe with only the references including the selected author and year.
 This function allows you to search references by author and year.
 }
 \examples{
+\donttest{
 df <- EpiBib_AU_YE(author = "yang", year = 2005)
+}
 }
