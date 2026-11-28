@@ -207,3 +207,7 @@ languages are SPA, GER, FRE, CHI (PubMed’s codes), each under 1%.
 [Data and
 methods](https://warint.github.io/EpiBibR/articles/data-methods.md) for
 how the data are built and their limits.*
+
+*If you use EpiBibR, please cite Warin (2020)
+<https://doi.org/10.2196/19615> and Warin (2021)
+<https://doi.org/10.2196/31510>.*

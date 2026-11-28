@@ -306,6 +306,9 @@ biblioshiny()
 - Warin, T. (2020). Global Research on Coronaviruses: An R Package.
   *Journal of Medical Internet Research*, 22(8), e19615.
   <https://doi.org/10.2196/19615>
+- Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based
+  Analysis for Public Health Policies. *JMIR Medical Informatics*,
+  9(11), e31510. <https://doi.org/10.2196/31510>
 
 *Data: PubMed, courtesy of the U.S. National Library of Medicine, as of
 2026-11-27.*

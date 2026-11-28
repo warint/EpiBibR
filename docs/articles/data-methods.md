@@ -251,3 +251,7 @@ installations, so earlier use is not known.
   an analysis exactly, save the data you used (see [Reproducible
   bibliometric
   analysis](https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html#reproducibility)).
+
+*If you use EpiBibR, please cite Warin (2020)
+<https://doi.org/10.2196/19615> and Warin (2021)
+<https://doi.org/10.2196/31510>.*

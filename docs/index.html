@@ -65,9 +65,10 @@
 
 <p>EpiBibR is an R package to easily access bibliographic data on COVID-19 and other coronaviruses (SARS, MERS). It gives R users the citation data of more than 540,000 PubMed references (journal articles, letters, news, reviews…) published from 1949 to today, rebuilt from PubMed <strong>every month</strong>, and ready-made charts that answer the common questions about this literature.</p>
 <p>The references are collected from <a href="https://pubmed.ncbi.nlm.nih.gov/" class="external-link">PubMed</a>, a free resource developed and maintained by the National Center for Biotechnology Information (NCBI) at the U.S. National Library of Medicine (NLM). We use the query of the Allen Institute for AI’s <a href="https://github.com/allenai/cord19" class="external-link">CORD-19</a> project:</p>
-<pre><code>"COVID-19" OR Coronavirus OR "Corona virus" OR "2019-nCoV" OR "SARS-CoV" OR "MERS-CoV"
-OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"</code></pre>
+<div class="sourceCode" id="cb1"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="st">"COVID-19"</span> OR Coronavirus OR <span class="st">"Corona virus"</span> OR <span class="st">"2019-nCoV"</span> OR <span class="st">"SARS-CoV"</span> OR <span class="st">"MERS-CoV"</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>OR <span class="st">"Severe Acute Respiratory Syndrome"</span> OR <span class="st">"Middle East Respiratory Syndrome"</span></span></code></pre></div>
 <p>EpiBibR can search by author, first author’s country, keyword in the title or abstract, year and journal. The columns follow the conventions of the <a href="https://www.bibliometrix.org/" class="external-link">bibliometrix</a> package, so the data can go straight into a bibliometric analysis.</p>
+<p>If EpiBibR helps your work, please <a href="#citation">cite it</a>: Warin (2020) and Warin (2021).</p>
 </div>
 <div class="section level1">
 <h1 id="practical-usage">Practical usage<a class="anchor" aria-label="anchor" href="#practical-usage"></a>
@@ -287,46 +288,45 @@ OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"</co
 </h3>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/EpiBib_plot_growth.html">EpiBib_plot_growth</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="reference/figures/README-growth.png" alt="Coronavirus research output per year, log scale, with SARS, MERS and COVID-19 marked"><div class="figcaption">Coronavirus research output per year, log scale, with SARS, MERS and COVID-19 marked</div>
-</div>
+<figure><img src="reference/figures/README-growth.png" alt="Coronavirus research output per year, log scale, with SARS, MERS and COVID-19 marked"><figcaption aria-hidden="true">
+Coronavirus research output per year, log scale, with SARS, MERS and COVID-19 marked
+</figcaption></figure>
 </div>
 <div class="section level3">
 <h3 id="which-countries-produce-it">Which countries produce it?<a class="anchor" aria-label="anchor" href="#which-countries-produce-it"></a>
 </h3>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/EpiBib_plot_countries.html">EpiBib_plot_countries</a></span><span class="op">(</span><span class="fu"><a href="reference/EpiBib_references.html">EpiBib_references</a></span><span class="op">(</span>years <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="reference/figures/README-countries.png" alt="Share of references by first author’s country, with 95% confidence intervals"><div class="figcaption">Share of references by first author’s country, with 95% confidence intervals</div>
-</div>
+<figure><img src="reference/figures/README-countries.png" alt="Share of references by first author’s country, with 95% confidence intervals"><figcaption aria-hidden="true">
+Share of references by first author’s country, with 95% confidence intervals
+</figcaption></figure>
 </div>
 <div class="section level3">
 <h3 id="what-is-it-about-and-how-does-that-shift">What is it about, and how does that shift?<a class="anchor" aria-label="anchor" href="#what-is-it-about-and-how-does-that-shift"></a>
 </h3>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/EpiBib_plot_topics.html">EpiBib_plot_topics</a></span><span class="op">(</span><span class="fu"><a href="reference/EpiBib_references.html">EpiBib_references</a></span><span class="op">(</span>years <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="reference/figures/README-topics.png" alt="Heatmap of the top 20 MeSH terms by year, sorted by trend"><div class="figcaption">Heatmap of the top 20 MeSH terms by year, sorted by trend</div>
-</div>
+<figure><img src="reference/figures/README-topics.png" alt="Heatmap of the top 20 MeSH terms by year, sorted by trend"><figcaption aria-hidden="true">
+Heatmap of the top 20 MeSH terms by year, sorted by trend
+</figcaption></figure>
 </div>
 <div class="section level3">
 <h3 id="where-is-it-published">Where is it published?<a class="anchor" aria-label="anchor" href="#where-is-it-published"></a>
 </h3>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/EpiBib_plot_journals.html">EpiBib_plot_journals</a></span><span class="op">(</span><span class="fu"><a href="reference/EpiBib_references.html">EpiBib_references</a></span><span class="op">(</span>years <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="reference/figures/README-journals.png" alt="Top 15 journals by number of references since 2020"><div class="figcaption">Top 15 journals by number of references since 2020</div>
-</div>
+<figure><img src="reference/figures/README-journals.png" alt="Top 15 journals by number of references since 2020"><figcaption aria-hidden="true">
+Top 15 journals by number of references since 2020
+</figcaption></figure>
 </div>
 <div class="section level3">
 <h3 id="how-do-countries-shares-change">How do countries’ shares change?<a class="anchor" aria-label="anchor" href="#how-do-countries-shares-change"></a>
 </h3>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/EpiBib_plot_country_trends.html">EpiBib_plot_country_trends</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="reference/figures/README-country-trends.png" alt="Share of each year’s references for the five leading countries, 2003 to today"><div class="figcaption">Share of each year’s references for the five leading countries, 2003 to today</div>
-</div>
-<p>All the analyses, with their results, are in the articles <a href="https://warint.github.io/EpiBibR/articles/at-a-glance.html">Coronavirus research at a glance</a> and <a href="https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html">Reproducible bibliometric analysis</a>.</p>
+<figure><img src="reference/figures/README-country-trends.png" alt="Share of each year’s references for the five leading countries, 2003 to today"><figcaption aria-hidden="true">
+Share of each year’s references for the five leading countries, 2003 to today
+</figcaption></figure><p>All the analyses, with their results, are in the articles <a href="https://warint.github.io/EpiBibR/articles/at-a-glance.html">Coronavirus research at a glance</a> and <a href="https://warint.github.io/EpiBibR/articles/reproducibleMaterial.html">Reproducible bibliometric analysis</a>.</p>
 </div>
 </div>
 <div class="section level1">
@@ -357,12 +357,14 @@ OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"</co
 </h2>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"EpiBibR"</span><span class="op">)</span></span></code></pre></div>
-<p>Please cite the package and the article that presents it, and credit the U.S. National Library of Medicine as the source of the data:</p>
+<p>If you use EpiBibR, please cite both articles, and credit the U.S. National Library of Medicine as the source of the data:</p>
 <ul>
 <li>Warin, T. (2020). Global Research on Coronaviruses: An R Package. <em>Journal of Medical Internet Research</em>, 22(8), e19615. <a href="https://doi.org/10.2196/19615" class="external-link uri">https://doi.org/10.2196/19615</a>
 </li>
+<li>Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies. <em>JMIR Medical Informatics</em>, 9(11), e31510. <a href="https://doi.org/10.2196/31510" class="external-link uri">https://doi.org/10.2196/31510</a>
+</li>
 </ul>
-<p>For an analysis of this literature, see Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies. <em>JMIR Medical Informatics</em>, 9(11), e31510. <a href="https://doi.org/10.2196/31510" class="external-link uri">https://doi.org/10.2196/31510</a></p>
+<p><code>citation("EpiBibR")</code> gives both references, with BibTeX entries.</p>
 </div>
 <div class="section level2">
 <h2 id="keeping-the-data-up-to-date">Keeping the data up to date<a class="anchor" aria-label="anchor" href="#keeping-the-data-up-to-date"></a>

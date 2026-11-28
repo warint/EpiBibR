@@ -183,5 +183,6 @@ biblioshiny()
 - Aria, M. and Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. *Journal of Informetrics*, 11(4), 959-975. <https://doi.org/10.1016/j.joi.2017.08.007>
 - Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E. and Herrera, F. (2011). An approach for detecting, quantifying, and visualizing the evolution of a research field: A practical application to the Fuzzy Sets Theory field. *Journal of Informetrics*, 5(1), 146-166. <https://doi.org/10.1016/j.joi.2010.10.002>
 - Warin, T. (2020). Global Research on Coronaviruses: An R Package. *Journal of Medical Internet Research*, 22(8), e19615. <https://doi.org/10.2196/19615>
+- Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies. *JMIR Medical Informatics*, 9(11), e31510. <https://doi.org/10.2196/31510>
 
 *Data: PubMed, courtesy of the U.S. National Library of Medicine, as of `r data_date`.*

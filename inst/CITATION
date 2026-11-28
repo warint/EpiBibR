@@ -1,3 +1,9 @@
+citHeader(
+  "To cite EpiBibR in publications, please cite the article that presents the",
+  "package (Warin, 2020) and the article that analyses its data (Warin, 2021),",
+  "and credit the U.S. National Library of Medicine as the source of the data."
+)
+
 bibentry(
   bibtype = "Manual",
   title = "{EpiBibR}: Bibliographic Data on Coronavirus Research from {PubMed}",

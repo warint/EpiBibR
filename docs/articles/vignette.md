@@ -22,6 +22,9 @@ title or abstract, year and journal. The columns follow the conventions
 of the [bibliometrix](https://www.bibliometrix.org/) package, so the
 data can go straight into a bibliometric analysis.
 
+If EpiBibR helps your work, please [cite it](#citation): Warin (2020)
+and Warin (2021).
+
 ## Practical usage
 
 ### Installation
@@ -300,17 +303,17 @@ runs a complete study this way, with its results.
 citation("EpiBibR")
 ```
 
-Please cite the package and the article that presents it, and credit the
-U.S. National Library of Medicine as the source of the data:
+If you use EpiBibR, please cite both articles, and credit the U.S.
+National Library of Medicine as the source of the data:
 
 - Warin, T. (2020). Global Research on Coronaviruses: An R Package.
   *Journal of Medical Internet Research*, 22(8), e19615.
   <https://doi.org/10.2196/19615>
+- Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based
+  Analysis for Public Health Policies. *JMIR Medical Informatics*,
+  9(11), e31510. <https://doi.org/10.2196/31510>
 
-For an analysis of this literature, see Warin, T. (2021). Global
-Research on Coronaviruses: Metadata-Based Analysis for Public Health
-Policies. *JMIR Medical Informatics*, 9(11), e31510.
-<https://doi.org/10.2196/31510>
+`citation("EpiBibR")` gives both references, with BibTeX entries.
 
 ### Keeping the data up to date
 

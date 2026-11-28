@@ -14,13 +14,18 @@ and maintained by the National Center for Biotechnology Information
 of the Allen Institute for AI’s
 [CORD-19](https://github.com/allenai/cord19) project:
 
-    "COVID-19" OR Coronavirus OR "Corona virus" OR "2019-nCoV" OR "SARS-CoV" OR "MERS-CoV"
-    OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"
+``` R
+"COVID-19" OR Coronavirus OR "Corona virus" OR "2019-nCoV" OR "SARS-CoV" OR "MERS-CoV"
+OR "Severe Acute Respiratory Syndrome" OR "Middle East Respiratory Syndrome"
+```
 
 EpiBibR can search by author, first author’s country, keyword in the
 title or abstract, year and journal. The columns follow the conventions
 of the [bibliometrix](https://www.bibliometrix.org/) package, so the
 data can go straight into a bibliometric analysis.
+
+If EpiBibR helps your work, please [cite it](#citation): Warin (2020)
+and Warin (2021).
 
 # Practical usage
 
@@ -298,17 +303,17 @@ runs a complete study this way, with its results.
 citation("EpiBibR")
 ```
 
-Please cite the package and the article that presents it, and credit the
-U.S. National Library of Medicine as the source of the data:
+If you use EpiBibR, please cite both articles, and credit the U.S.
+National Library of Medicine as the source of the data:
 
 - Warin, T. (2020). Global Research on Coronaviruses: An R Package.
   *Journal of Medical Internet Research*, 22(8), e19615.
   <https://doi.org/10.2196/19615>
+- Warin, T. (2021). Global Research on Coronaviruses: Metadata-Based
+  Analysis for Public Health Policies. *JMIR Medical Informatics*,
+  9(11), e31510. <https://doi.org/10.2196/31510>
 
-For an analysis of this literature, see Warin, T. (2021). Global
-Research on Coronaviruses: Metadata-Based Analysis for Public Health
-Policies. *JMIR Medical Informatics*, 9(11), e31510.
-<https://doi.org/10.2196/31510>
+`citation("EpiBibR")` gives both references, with BibTeX entries.
 
 ## Keeping the data up to date
 

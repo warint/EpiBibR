@@ -127,3 +127,5 @@ The counts start with the `data` release, in November 2026. EpiBibR was not dist
 - **Query, not topic.** The query matches any reference that mentions a coronavirus term anywhere in its record. Some references are only marginally about coronaviruses (e.g. studies of the pandemic's effects on other conditions).
 - **Publication year.** `PY` is the year of the journal issue. Online-first articles may appear a year earlier in other databases.
 - **Moving data.** References are added, corrected and retracted in PubMed every day, and the monthly rebuild follows them. To reproduce an analysis exactly, save the data you used (see [Reproducible bibliometric analysis](reproducibleMaterial.html#reproducibility)).
+
+*If you use EpiBibR, please cite Warin (2020) <https://doi.org/10.2196/19615> and Warin (2021) <https://doi.org/10.2196/31510>.*
