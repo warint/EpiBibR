@@ -57,6 +57,13 @@ Prepare the references for the bibliometrix package.
 - [`EpiBib_to_bibliometrix()`](https://warint.github.io/EpiBibR/reference/EpiBib_to_bibliometrix.md)
   : Prepare references for bibliometrix
 
+## Citation
+
+Cite EpiBibR in your work.
+
+- [`EpiBib_cite()`](https://warint.github.io/EpiBibR/reference/EpiBib_cite.md)
+  : Write the citation for a methods section
+
 ## Functions from EpiBibR 0.1.0
 
 - [`epibibr_data()`](https://warint.github.io/EpiBibR/reference/epibibr_data.md)

@@ -324,6 +324,22 @@ National Library of Medicine as the source of the data:
 
 `citation("EpiBibR")` gives both references, with BibTeX entries.
 
+`EpiBib_cite()` writes the sentence for your methods section, with the
+number of references, the years and the date of the data you used:
+
+``` r
+EpiBib_cite(long_covid)
+#> Bibliographic data were retrieved from PubMed, courtesy of the U.S.
+#> National Library of Medicine, with the EpiBibR R package, version 0.4.0
+#> (Warin, 2020, 2021). The analysis covers 839 references published from
+#> 2021 to 2022 (EpiBibR data as of 2026-11-27).
+```
+
+In R Markdown or Quarto, write it inline,
+`` `r EpiBib_cite(long_covid, bib = "references.bib", markdown = TRUE)` ``:
+the sentence follows your data, and both articles are added to
+`references.bib` and to your reference list.
+
 ## Keeping the data up to date
 
 [A GitHub

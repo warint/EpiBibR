@@ -436,6 +436,19 @@ Analysis for Public Health Policies. <em>JMIR Medical Informatics</em>,
 </ul>
 <p><code>citation("EpiBibR")</code> gives both references, with BibTeX
 entries.</p>
+<p><code><a href="../reference/EpiBib_cite.html">EpiBib_cite()</a></code> writes the sentence for your methods
+section, with the number of references, the years and the date of the
+data you used:</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/EpiBib_cite.html">EpiBib_cite</a></span><span class="op">(</span><span class="va">long_covid</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Bibliographic data were retrieved from PubMed, courtesy of the U.S.</span></span>
+<span><span class="co">#&gt; National Library of Medicine, with the EpiBibR R package, version 0.4.0</span></span>
+<span><span class="co">#&gt; (Warin, 2020, 2021). The analysis covers 839 references published from</span></span>
+<span><span class="co">#&gt; 2021 to 2022 (EpiBibR data as of 2026-11-27).</span></span></code></pre></div>
+<p>In R Markdown or Quarto, write it inline,
+<code>`r EpiBib_cite(long_covid, bib = "references.bib", markdown = TRUE)`</code>:
+the sentence follows your data, and both articles are added to
+<code>references.bib</code> and to your reference list.</p>
 </div>
 <div class="section level3">
 <h3 id="keeping-the-data-up-to-date">Keeping the data up to date<a class="anchor" aria-label="anchor" href="#keeping-the-data-up-to-date"></a>

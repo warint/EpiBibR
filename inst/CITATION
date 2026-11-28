@@ -21,6 +21,7 @@ bibentry(
 
 bibentry(
   bibtype = "Article",
+  key = "warin2020",
   title = "Global Research on Coronaviruses: An {R} Package",
   author = person("Thierry", "Warin"),
   journal = "Journal of Medical Internet Research",
@@ -38,6 +39,7 @@ bibentry(
 
 bibentry(
   bibtype = "Article",
+  key = "warin2021",
   title = "Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies",
   author = person("Thierry", "Warin"),
   journal = "JMIR Medical Informatics",

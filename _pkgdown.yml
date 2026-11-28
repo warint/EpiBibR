@@ -44,6 +44,10 @@ reference:
   desc: Prepare the references for the bibliometrix package.
   contents:
   - EpiBib_to_bibliometrix
+- title: Citation
+  desc: Cite EpiBibR in your work.
+  contents:
+  - EpiBib_cite
 - title: Functions from EpiBibR 0.1.0
   contents:
   - epibibr_data

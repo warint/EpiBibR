@@ -1,12 +1,48 @@
 cff-version: 1.2.0
-message: "If you use this package, please cite it as below."
+message: "If you use EpiBibR, please cite the two articles below: the article that presents the package (preferred citation) and the article that analyses its data. Citation data courtesy of the U.S. National Library of Medicine."
+type: software
+title: "EpiBibR: Bibliographic Data on Coronavirus Research from PubMed"
+abstract: "R package giving access to the citation data of more than 540,000 PubMed references on COVID-19 and other coronaviruses (SARS, MERS), rebuilt monthly, with ready-made charts and conversion for bibliometrix."
 authors:
-- family-names: "Warin"
-  given-names: "Thierry"
-  orcid: "https://orcid.org/0000-0002-5921-3428"
-title: "Global Research on Coronaviruses: An R Package"
-journal: "J Med Internet Res"
-version: 0.1.0
-doi: 10.2196/19615
-date-released: 2020-08-11
-url: "http://www.jmir.org/2020/8/e19615/"
+  - family-names: "Warin"
+    given-names: "Thierry"
+    orcid: "https://orcid.org/0000-0002-5921-3428"
+version: 0.4.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/warint/EpiBibR"
+url: "https://warint.github.io/EpiBibR/"
+keywords:
+  - R
+  - bibliometrics
+  - PubMed
+  - COVID-19
+  - coronavirus
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Warin"
+      given-names: "Thierry"
+      orcid: "https://orcid.org/0000-0002-5921-3428"
+  title: "Global Research on Coronaviruses: An R Package"
+  journal: "Journal of Medical Internet Research"
+  year: 2020
+  volume: 22
+  issue: 8
+  start: e19615
+  doi: "10.2196/19615"
+  url: "https://doi.org/10.2196/19615"
+references:
+  - type: article
+    authors:
+      - family-names: "Warin"
+        given-names: "Thierry"
+        orcid: "https://orcid.org/0000-0002-5921-3428"
+    title: "Global Research on Coronaviruses: Metadata-Based Analysis for Public Health Policies"
+    journal: "JMIR Medical Informatics"
+    year: 2021
+    volume: 9
+    issue: 11
+    start: e31510
+    doi: "10.2196/31510"
+    url: "https://doi.org/10.2196/31510"
